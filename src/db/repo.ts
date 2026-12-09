@@ -103,7 +103,7 @@ export function newTemplateVersion(
 ) {
   const prev = getTemplate(db, templateId);
   if (!prev) throw new Error("Template not found");
-  if (prev.status !== "current") throw new Error("Only the current version can be revised");
+  if (prev.status !== "current") throw new ConflictError("Only the current version can be revised");
   const def = parseTemplateDefinition(input.definition);
   const row = {
     id: id(),
@@ -120,7 +120,13 @@ export function newTemplateVersion(
     createdAt: now(),
   };
   db.transaction((tx) => {
-    tx.update(templates).set({ status: "superseded" }).where(eq(templates.id, prev.id)).run();
+    // Two people publishing from the same version: only the first one wins.
+    const r = tx
+      .update(templates)
+      .set({ status: "superseded" })
+      .where(and(eq(templates.id, prev.id), eq(templates.status, "current")))
+      .run();
+    if (r.changes !== 1) throw new ConflictError("Only the current version can be revised");
     tx.insert(templates).values(row).run();
   });
   return row;

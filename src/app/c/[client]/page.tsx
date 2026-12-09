@@ -63,7 +63,10 @@ export default async function Library(props: { params: Promise<{ client: string 
           <Tree pid={null} depth={0} />
         </aside>
         <div className="content">
-          <h2>Modèles <span className="muted">({templates.length})</span></h2>
+          <h2>
+            Modèles <span className="muted">({templates.length})</span>
+            {user.role === "consultant" && <Link className="btn btn-small h-action" href={`/c/${slug}/t/new`}>Nouveau modèle</Link>}
+          </h2>
           <table className="list">
             <thead><tr><th>Code</th><th>Titre</th><th>Type</th><th>Version</th><th>Date</th><th /></tr></thead>
             <tbody>
