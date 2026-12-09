@@ -19,8 +19,10 @@ const tpl = (slug: string, code: string) => listTemplates(db, getClientBySlug(db
 
 describe("client spaces", () => {
   it("seeds two separate clients with their own templates and folders", () => {
-    expect(listTemplates(db, eba().id).map((t) => t.code).sort()).toEqual(["ID-GSM-002", "ID-QSE-007", "ID-QSE-008", "ID-QSE-012", "MMQ-QSE-002", "PCS-GSM"]);
-    expect(listTemplates(db, getClientBySlug(db, "mts")!.id).map((t) => t.code).sort()).toEqual(["ID-ACH-007", "ID-QSE-008"]);
+    expect(listTemplates(db, eba().id).map((t) => t.code).sort()).toEqual(["ID-GSM-002", "ID-QSE-002", "ID-QSE-007", "ID-QSE-008", "ID-QSE-012", "ID-QSE-017", "MMQ-QSE-002", "PCS-GSM"]);
+    expect(listTemplates(db, getClientBySlug(db, "mts")!.id).map((t) => t.code).sort()).toEqual([
+      "ID-ACH-007", "ID-MRH-008", "ID-MRH-019", "ID-MRH-020", "ID-QSE-002", "ID-QSE-008", "ID-QSE-009", "ID-QSE-016",
+    ]);
     const names = listFolders(db, eba().id).map((f) => f.name);
     expect(names).toContain("Application 2025");
     expect(names).toContain("10-Traitement des NC");
@@ -28,7 +30,7 @@ describe("client spaces", () => {
 
   it("is idempotent: seeding again does not duplicate or overwrite", () => {
     seedFrom(db, path.join(process.cwd(), "seed/clients"));
-    expect(listTemplates(db, eba().id)).toHaveLength(6);
+    expect(listTemplates(db, eba().id)).toHaveLength(8);
   });
 
   it("never lists one client's documents in another client's library", () => {

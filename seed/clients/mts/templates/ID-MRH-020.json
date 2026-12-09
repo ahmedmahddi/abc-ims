@@ -1,0 +1,148 @@
+{
+  "code": "ID-MRH-020",
+  "title": "Rapport des réunions des travailleurs",
+  "version": "00",
+  "documentDate": "07/04/2025",
+  "folder": "Processus MRH",
+  "definition": {
+    "schemaVersion": 1,
+    "kind": "report",
+    "languages": [
+      "fr"
+    ],
+    "page": {
+      "orientation": "portrait",
+      "dir": "ltr"
+    },
+    "cartouche": {
+      "title": "RAPPORT DES REUNIONS DES TRVAILLEURS"
+    },
+    "notes": [
+      "Source MTS-136 (modèle vierge). Titre repris tel quel (« TRVAILLEURS »).",
+      "La source imprime 18 lignes de présence et 26 lignes d'actions ; ici 18 et 10, on peut en ajouter.",
+      "Version non indiquée dans l'en-tête de la source : 00 par défaut."
+    ],
+    "tabs": [
+      {
+        "id": "rapport",
+        "name": "Rapport",
+        "blocks": [
+          {
+            "id": "reunion",
+            "kind": "fields",
+            "columns": 2,
+            "fields": [
+              {
+                "key": "date",
+                "label": "Date de réunion",
+                "type": "date"
+              },
+              {
+                "key": "planifiee",
+                "label": "Réunion planifiée",
+                "type": "choice",
+                "inline": true,
+                "options": [
+                  {
+                    "value": "oui",
+                    "label": "Oui"
+                  },
+                  {
+                    "value": "non",
+                    "label": "Non"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "presents",
+            "kind": "table",
+            "title": "Étaient présents",
+            "initialRows": 18,
+            "columns": [
+              {
+                "key": "nomPrenom",
+                "label": "Nom et prénom",
+                "type": "text"
+              },
+              {
+                "key": "fonction",
+                "label": "Fonction",
+                "type": "text"
+              },
+              {
+                "key": "signature",
+                "label": "Signature",
+                "type": "signature"
+              }
+            ]
+          },
+          {
+            "id": "documents",
+            "kind": "richtext",
+            "label": "Documents utilisés",
+            "minLines": 2
+          },
+          {
+            "id": "sorties",
+            "kind": "table",
+            "title": "Éléments de sortie de la réunion",
+            "initialRows": 10,
+            "columns": [
+              {
+                "key": "nomPrenom",
+                "label": "Nom et prénom",
+                "type": "text"
+              },
+              {
+                "key": "actionsBesoins",
+                "label": "Actions / Besoins",
+                "type": "longtext",
+                "width": "35%"
+              },
+              {
+                "key": "responsable",
+                "label": "Responsable",
+                "type": "text"
+              },
+              {
+                "key": "datePrevue",
+                "label": "Date prévue de réalisation",
+                "type": "flexDate"
+              },
+              {
+                "key": "realisation",
+                "label": "Réalisation",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "id": "reclamations",
+            "kind": "table",
+            "title": "Réclamations :",
+            "initialRows": 3,
+            "columns": [
+              {
+                "key": "nomPrenom",
+                "label": "Nom et prénom",
+                "type": "text"
+              },
+              {
+                "key": "motif",
+                "label": "Motif",
+                "type": "longtext"
+              },
+              {
+                "key": "actions",
+                "label": "Actions",
+                "type": "longtext"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

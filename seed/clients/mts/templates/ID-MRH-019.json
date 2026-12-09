@@ -1,0 +1,168 @@
+{
+  "code": "ID-MRH-019",
+  "title": "Planning des réunions des travailleurs",
+  "version": "00",
+  "documentDate": "07/04/2025",
+  "folder": "Processus MRH",
+  "definition": {
+    "schemaVersion": 1,
+    "kind": "planner",
+    "languages": [
+      "fr"
+    ],
+    "page": {
+      "orientation": "landscape",
+      "dir": "ltr"
+    },
+    "cartouche": {
+      "title": "PLANNING DES REUNIONS DES TRAVAILLEURS"
+    },
+    "notes": [
+      "Source MTS-135 (modèle) ; la colonne « Thème de la réunion » vient de la copie en usage MTS-098, qui ne garde que Juil…Déc. Ici les 12 mois.",
+      "Les mois planifiés sont cochés (« + » dans la source).",
+      "Version non indiquée dans l'en-tête de la source : 00 par défaut. Répond à ISO 45001 §5.4 (consultation et participation)."
+    ],
+    "tabs": [
+      {
+        "id": "planning",
+        "name": "Planning",
+        "blocks": [
+          {
+            "id": "objectifs_titre",
+            "kind": "heading",
+            "text": "Les objectifs généraux des réunions",
+            "level": 3
+          },
+          {
+            "id": "objectifs",
+            "kind": "static",
+            "text": "Consultation\n• La détermination des besoins et attentes des parties intéressées (Travailleurs)\n• L’établissement de la politique qualité sécurité et environnement (PLT-QSE-001)\n• L’attribution des rôles, responsabilités et autorités au sein de la société (DOC-MRH-001)\n• La détermination des modalités nécessaires pour satisfaire aux exigences légales et autres exigences (ID-QSE-002 Veille légale et réglementaire)\n• L’établissement des objectives qualités, sécurité, environnement et la planification des actions pour les atteindre (ID-QSE-006 Tableau de bord PCS-Indicateurs)\n• La détermination des mesures de prévention applicables à l’externalisation, à l’acquisition des biens et services et aux intervenants extérieurs (Exemple cas de contrôle réglementaire / Audit ….)\n• La planification, l’établissement, la mise en œuvre et la tenue à jour d’un ou plusieurs programmes d’audit (ID-QSE-003 Programme annuel d'audit)\n• L’assurance de l’amélioration continue\n• Éléments d’entrée et de sortie de la revue de direction (ID-QSE-013 Compte rendu de la revue de direction)\n\nParticipation\n• La détermination des modalités relatives à leur consultation et leur participation (PRO-MRH-003 procédure consultation et participation des travailleurs)\n• L’identification des dangers et l’évaluation des risques et des opportunités (MMQ-QSE-003 Manuel d'analyse des aspects environnementaux)\n• La détermination des actions permettant d’éliminer les dangers et de réduire les risques pour la sécurité et environnement (Liste des dangers et des aspects)\n• La détermination des exigences en termes de compétence, de besoins en formation, des Formations et d’évaluation de la formation (Processus ressources humaines)\n• Le choix de ce qu’il faut communiquer et la manière de le faire (PLN-QSE-001 Plan de communication)\n• La définition des mesures de prévention, leur mise en œuvre et utilisation effectives et efficaces (Les instructions de sécurité)\n• L’analyse des événements indésirables ainsi que des non-conformités et la détermination des Actions correctives (ID-QSE-008 Fiche de traitement des non-conformités)"
+          },
+          {
+            "id": "annee",
+            "kind": "fields",
+            "columns": 2,
+            "fields": [
+              {
+                "key": "annee",
+                "label": "Année",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "id": "reunions",
+            "kind": "table",
+            "initialRows": 0,
+            "columns": [
+              {
+                "key": "service",
+                "label": "Service",
+                "type": "text"
+              },
+              {
+                "key": "participants",
+                "label": "Participants",
+                "type": "longtext"
+              },
+              {
+                "key": "theme",
+                "label": "Thème de la réunion",
+                "type": "longtext"
+              },
+              {
+                "key": "m01",
+                "label": "Jan",
+                "type": "checkbox",
+                "width": "2.6rem"
+              },
+              {
+                "key": "m02",
+                "label": "Fév",
+                "type": "checkbox",
+                "width": "2.6rem"
+              },
+              {
+                "key": "m03",
+                "label": "Mars",
+                "type": "checkbox",
+                "width": "2.6rem"
+              },
+              {
+                "key": "m04",
+                "label": "Avril",
+                "type": "checkbox",
+                "width": "2.6rem"
+              },
+              {
+                "key": "m05",
+                "label": "Mai",
+                "type": "checkbox",
+                "width": "2.6rem"
+              },
+              {
+                "key": "m06",
+                "label": "Juin",
+                "type": "checkbox",
+                "width": "2.6rem"
+              },
+              {
+                "key": "m07",
+                "label": "Juil",
+                "type": "checkbox",
+                "width": "2.6rem"
+              },
+              {
+                "key": "m08",
+                "label": "Aout",
+                "type": "checkbox",
+                "width": "2.6rem"
+              },
+              {
+                "key": "m09",
+                "label": "Sep",
+                "type": "checkbox",
+                "width": "2.6rem"
+              },
+              {
+                "key": "m10",
+                "label": "Oct",
+                "type": "checkbox",
+                "width": "2.6rem"
+              },
+              {
+                "key": "m11",
+                "label": "Nov",
+                "type": "checkbox",
+                "width": "2.6rem"
+              },
+              {
+                "key": "m12",
+                "label": "Déc",
+                "type": "checkbox",
+                "width": "2.6rem"
+              }
+            ],
+            "templateRows": [
+              {
+                "service": "Adminstratif et chantier"
+              }
+            ]
+          },
+          {
+            "id": "validation",
+            "kind": "fields",
+            "columns": 2,
+            "fields": [
+              {
+                "key": "validationGerant",
+                "label": "Validation Gérant",
+                "type": "signature"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
