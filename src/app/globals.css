@@ -190,3 +190,13 @@ table.print-frame > thead > tr > td, table.print-frame > tbody > tr > td { paddi
 .search + .user-menu { margin-left: 0.8rem; }
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.6rem; align-items: end; background: #fff; border: 1px solid var(--line); padding: 0.8rem; border-radius: 6px; }
 .form-grid label { display: grid; gap: 0.25rem; font-size: 0.85rem; }
+
+/* Reference files */
+.file-actions { white-space: nowrap; width: 1%; }
+.file-actions form { display: inline; margin-left: 0.3rem; }
+.btn-danger { color: #b42318; }
+.btn-danger:hover { border-color: #b42318; }
+.upload { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.8rem 0 2rem; }
+.upload .input { max-width: 16rem; }
+.upload .btn-small { margin-top: 0; }
+.error { color: #b42318; background: #fef3f2; border: 1px solid #fecdca; padding: 0.4rem 0.7rem; border-radius: 6px; }

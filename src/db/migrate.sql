@@ -28,3 +28,8 @@ CREATE UNIQUE INDEX IF NOT EXISTS users_email ON users(email);
 CREATE TABLE IF NOT EXISTS sessions (
   id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id), created_at TEXT NOT NULL, expires_at TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id);
+CREATE TABLE IF NOT EXISTS reference_files (
+  id TEXT PRIMARY KEY, client_id TEXT NOT NULL REFERENCES clients(id), folder_id TEXT REFERENCES folders(id),
+  title TEXT NOT NULL, original_name TEXT NOT NULL, mime TEXT NOT NULL, size INTEGER NOT NULL, sha256 TEXT NOT NULL,
+  uploaded_by TEXT NOT NULL, uploaded_at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS reference_files_client ON reference_files(client_id);
