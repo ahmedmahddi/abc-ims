@@ -3,3 +3,6 @@ node_modules/
 data/*.db*
 next-env.d.ts
 *.tsbuildinfo
+# Codex–Claude team bridge: local state and machine-specific MCP config
+.agent-team/
+.mcp.json
