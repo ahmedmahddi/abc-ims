@@ -52,6 +52,14 @@ Each client space has a "Fichiers de référence" list (legal texts, certificate
 - Files are stored outside the web folder, under `FILES_DIR/<client id>/<file id>`, with a SHA-256 of the content. Back this folder up with the database.
 - Consultants can delete a file; client accounts can add and view.
 
+## Editing templates (consultants)
+
+- On a template's page, **Modifier le modèle** opens the editor: the template definition as JSON on the left, a live preview on the right ("Essai de saisie" to try filling it, "Aperçu imprimé" for the printed page).
+- The definition is checked as you type: JSON syntax (with line and column), block types, field keys, duplicate ids, and every formula (syntax, known functions, names that exist). Publishing stays disabled until it is valid.
+- **Publier la nouvelle version** keeps the old version as history. Documents already created keep the version they were made with; new documents use the new one. If someone else published first, the second publish is refused.
+- **Nouveau modèle** (library page) starts from a small example. **Copier comme nouveau modèle pour : EBA · MTS** copies an existing template into any client; the copy is independent.
+- Client accounts cannot open the editor.
+
 ## How it is built
 
 ```
@@ -129,8 +137,8 @@ by its short code.
 
 ## Not done yet (next steps, in order)
 
-1. A template editing screen for the consultant (today: edit the JSON, then create a new version).
-2. More templates from the mapping (`mapping.md`), then import of existing records.
+1. More templates from the mapping (`mapping.md`), then import of existing records.
+2. A form-based template editor (today the consultant edits JSON, with live checks and preview).
 3. Move to hosted Postgres when the app goes online (needs your go-ahead before creating anything).
 
 Known limit: very wide matrices (MMQ zone tabs, 35 columns) print legibly but small on A4 landscape.

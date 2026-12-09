@@ -7,6 +7,8 @@ import { UserMenu } from "@/components/UserMenu";
 import { newDocumentAction } from "@/app/actions";
 import { emptyInstance } from "@/core/instance";
 import { PrintView } from "@/components/PrintView";
+import { canEditTemplates } from "@/db/auth";
+import { listClients } from "@/db/repo";
 
 export const dynamic = "force-dynamic";
 
@@ -29,10 +31,23 @@ export default async function TemplatePage(props: { params: Promise<{ client: st
       <div className="content">
         <h1>{t.code} — {t.title}</h1>
         <p className="muted">Modèle v{t.version} · {t.documentDate} · {t.status === "current" ? "version en vigueur" : "version remplacée"}</p>
-        <form action={newDocumentAction}>
-          <input type="hidden" name="templateId" value={t.id} />
-          <button className="btn btn-primary">Nouveau document à partir de ce modèle</button>
-        </form>
+        <div className="actions-row">
+          <form action={newDocumentAction}>
+            <input type="hidden" name="templateId" value={t.id} />
+            <button className="btn btn-primary">Nouveau document à partir de ce modèle</button>
+          </form>
+          {canEditTemplates(user) && t.status === "current" && (
+            <Link className="btn" href={`/c/${slug}/t/${t.id}/edit`}>Modifier le modèle</Link>
+          )}
+          {canEditTemplates(user) && (
+            <span className="muted">
+              Copier comme nouveau modèle pour :{" "}
+              {listClients(db()).map((c, i) => (
+                <span key={c.id}>{i > 0 && " · "}<Link href={`/c/${c.slug}/t/new?from=${t.id}`}>{c.name}</Link></span>
+              ))}
+            </span>
+          )}
+        </div>
 
         {t.definition.notes && (
           <details className="notes" open>
@@ -59,7 +74,14 @@ export default async function TemplatePage(props: { params: Promise<{ client: st
         {history.length > 1 && (
           <>
             <h2>Versions du modèle</h2>
-            <ul>{history.map((h) => <li key={h.id}>v{h.version} · {h.documentDate} · {h.status}</li>)}</ul>
+            <ul>
+              {history.map((h) => (
+                <li key={h.id}>
+                  {h.id === t.id ? <strong>v{h.version}</strong> : <Link href={`/c/${slug}/t/${h.id}`}>v{h.version}</Link>}
+                  {" "}· {h.documentDate} · {h.status === "current" ? "en vigueur" : "remplacée"} · publiée le {new Date(h.createdAt).toLocaleDateString("fr-FR")}
+                </li>
+              ))}
+            </ul>
           </>
         )}
 
