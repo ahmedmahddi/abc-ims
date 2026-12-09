@@ -1,0 +1,365 @@
+{
+  "code": "ID-QSE-008",
+  "title": "Fiche de traitement de non-conformité",
+  "version": "00",
+  "documentDate": "24/04/25",
+  "folder": "Processus QSE",
+  "definition": {
+    "schemaVersion": 1,
+    "kind": "form",
+    "languages": [
+      "fr"
+    ],
+    "page": {
+      "orientation": "portrait",
+      "dir": "ltr"
+    },
+    "cartouche": {
+      "title": "Fiche de traitement de non-conformité",
+      "extra": [
+        "PAGE : 1/1"
+      ]
+    },
+    "notes": [
+      "Source MTS-159 (modèle vierge). Copie propre à MTS, modifiable indépendamment d'EBA."
+    ],
+    "tabs": [
+      {
+        "id": "fiche",
+        "name": "Fiche",
+        "blocks": [
+          {
+            "id": "s_source",
+            "kind": "section",
+            "title": "Source de la non-conformité",
+            "blocks": [
+              {
+                "id": "source",
+                "kind": "fields",
+                "columns": 1,
+                "fields": [
+                  {
+                    "key": "source",
+                    "label": "Source",
+                    "type": "multiChoice",
+                    "inline": true,
+                    "options": [
+                      {
+                        "value": "reclamation",
+                        "label": "Réclamation client"
+                      },
+                      {
+                        "value": "audit",
+                        "label": "Audit"
+                      },
+                      {
+                        "value": "indicateur",
+                        "label": "Indicateur non atteint"
+                      },
+                      {
+                        "value": "dysfonctionnement",
+                        "label": "Dysfonctionnement/non application SMI"
+                      },
+                      {
+                        "value": "legal",
+                        "label": "Non satisfaction d'une exigence légale / réglementaire"
+                      },
+                      {
+                        "value": "urgence",
+                        "label": "Situation d'urgence"
+                      },
+                      {
+                        "value": "produit",
+                        "label": "Produit non conforme"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "s_constat",
+            "kind": "section",
+            "title": "Constat & Non-conformité",
+            "blocks": [
+              {
+                "id": "constat",
+                "kind": "richtext",
+                "minLines": 4
+              },
+              {
+                "id": "constat_meta",
+                "kind": "fields",
+                "columns": 2,
+                "fields": [
+                  {
+                    "key": "constatePar",
+                    "label": "Constaté par",
+                    "type": "text"
+                  },
+                  {
+                    "key": "date",
+                    "label": "Date",
+                    "type": "flexDate"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "s_correction",
+            "kind": "section",
+            "title": "Les actions de correction (Immédiate)",
+            "blocks": [
+              {
+                "id": "corrections",
+                "kind": "table",
+                "columns": [
+                  {
+                    "key": "action",
+                    "label": "Action",
+                    "type": "longtext",
+                    "width": "60%"
+                  },
+                  {
+                    "key": "responsable",
+                    "label": "Responsable",
+                    "type": "text"
+                  },
+                  {
+                    "key": "delai",
+                    "label": "Délai",
+                    "type": "flexDate",
+                    "placeholder": "date ou texte (ex. Fin 2025)"
+                  }
+                ],
+                "initialRows": 3
+              },
+              {
+                "id": "correction_suivi",
+                "kind": "fields",
+                "columns": 2,
+                "fields": [
+                  {
+                    "key": "responsableSuivi",
+                    "label": "Responsable de suivi",
+                    "type": "text"
+                  },
+                  {
+                    "key": "realisees",
+                    "label": "Actions réalisées",
+                    "type": "choice",
+                    "inline": true,
+                    "options": [
+                      {
+                        "value": "oui",
+                        "label": "Oui"
+                      },
+                      {
+                        "value": "non",
+                        "label": "Non"
+                      },
+                      {
+                        "value": "en_cours",
+                        "label": "En cours"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "commentaires",
+                    "label": "Commentaires",
+                    "type": "longtext"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "s_causes",
+            "kind": "section",
+            "title": "Recherche des causes à l'origine de la non-conformité",
+            "blocks": [
+              {
+                "id": "causes",
+                "kind": "fields",
+                "columns": 1,
+                "fields": [
+                  {
+                    "key": "matiere",
+                    "label": "Matière",
+                    "type": "longtext"
+                  },
+                  {
+                    "key": "mainOeuvre",
+                    "label": "Main d'œuvre",
+                    "type": "longtext"
+                  },
+                  {
+                    "key": "methode",
+                    "label": "Méthode",
+                    "type": "longtext"
+                  },
+                  {
+                    "key": "materiel",
+                    "label": "Matériel",
+                    "type": "longtext"
+                  },
+                  {
+                    "key": "milieu",
+                    "label": "Milieu",
+                    "type": "longtext"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "s_correctives",
+            "kind": "section",
+            "title": "Les actions correctives",
+            "blocks": [
+              {
+                "id": "correctives",
+                "kind": "table",
+                "columns": [
+                  {
+                    "key": "action",
+                    "label": "Action",
+                    "type": "longtext",
+                    "width": "60%"
+                  },
+                  {
+                    "key": "responsable",
+                    "label": "Responsable(s)",
+                    "type": "text"
+                  },
+                  {
+                    "key": "delai",
+                    "label": "Délais",
+                    "type": "flexDate",
+                    "placeholder": "date ou texte (ex. Fin 2025)"
+                  }
+                ],
+                "initialRows": 3
+              },
+              {
+                "id": "correctives_suivi",
+                "kind": "fields",
+                "columns": 2,
+                "fields": [
+                  {
+                    "key": "responsableSuivi",
+                    "label": "Responsable de suivi",
+                    "type": "text"
+                  },
+                  {
+                    "key": "realisees",
+                    "label": "Actions réalisées",
+                    "type": "choice",
+                    "inline": true,
+                    "options": [
+                      {
+                        "value": "oui",
+                        "label": "Oui"
+                      },
+                      {
+                        "value": "non",
+                        "label": "Non"
+                      },
+                      {
+                        "value": "en_cours",
+                        "label": "En cours"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "commentaires",
+                    "label": "Commentaires",
+                    "type": "longtext"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "s_risques",
+            "kind": "section",
+            "title": "Risques / Opportunités",
+            "blocks": [
+              {
+                "id": "risques",
+                "kind": "richtext",
+                "minLines": 2
+              }
+            ]
+          },
+          {
+            "id": "s_efficacite",
+            "kind": "section",
+            "title": "Mesure de l'efficacité",
+            "blocks": [
+              {
+                "id": "efficacite",
+                "kind": "fields",
+                "columns": 3,
+                "fields": [
+                  {
+                    "key": "methode",
+                    "label": "Méthode",
+                    "type": "longtext"
+                  },
+                  {
+                    "key": "responsable",
+                    "label": "Responsable",
+                    "type": "text"
+                  },
+                  {
+                    "key": "delais",
+                    "label": "Délais",
+                    "type": "flexDate"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "s_modif",
+            "kind": "section",
+            "title": "Besoin de modification du système",
+            "blocks": [
+              {
+                "id": "modif",
+                "kind": "fields",
+                "columns": 2,
+                "fields": [
+                  {
+                    "key": "besoin",
+                    "label": "Besoin",
+                    "type": "choice",
+                    "inline": true,
+                    "options": [
+                      {
+                        "value": "oui",
+                        "label": "Oui"
+                      },
+                      {
+                        "value": "non",
+                        "label": "Non"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "precision",
+                    "label": "Si oui, préciser",
+                    "type": "text"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

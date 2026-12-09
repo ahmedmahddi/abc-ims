@@ -1,0 +1,384 @@
+{
+  "code": "ID-ACH-007",
+  "title": "Registre de suivi des commandes et d'évaluation des fournisseurs",
+  "version": "00",
+  "documentDate": "07-04-25",
+  "folder": "Processus Achat",
+  "definition": {
+    "schemaVersion": 1,
+    "kind": "register",
+    "languages": [
+      "fr"
+    ],
+    "page": {
+      "orientation": "landscape",
+      "dir": "ltr"
+    },
+    "cartouche": {
+      "title": "Registre de suivi des commandes et d'évaluation des fournisseurs"
+    },
+    "notes": [
+      "Source MTS-071 (modèle) ; formule Moyenne = SUM(notes)/125 reprise des exemplaires remplis MTS-055/056.",
+      "Question ouverte : échelle officielle (modèle : >20 / 15–20 / <15 ; exemplaires : >70 / 50–70 / <50). Les deux textes sont affichés.",
+      "Décision non calculée automatiquement (saisie dans la source)."
+    ],
+    "tabs": [
+      {
+        "id": "periode",
+        "name": "Période",
+        "blocks": [
+          {
+            "id": "criteres",
+            "kind": "table",
+            "title": "Critères d'évaluation",
+            "readOnly": true,
+            "initialRows": 0,
+            "columns": [
+              {
+                "key": "critere",
+                "label": "Critère",
+                "type": "text",
+                "mergeDown": true
+              },
+              {
+                "key": "niveau",
+                "label": "Niveau",
+                "type": "text"
+              },
+              {
+                "key": "note",
+                "label": "Note",
+                "type": "number"
+              }
+            ],
+            "templateRows": [
+              {
+                "critere": "prix",
+                "niveau": "Le plus cher",
+                "note": 5
+              },
+              {
+                "critere": null,
+                "niveau": "Le prix moyen",
+                "note": 15
+              },
+              {
+                "critere": null,
+                "niveau": "Le moins cher",
+                "note": 25
+              },
+              {
+                "critere": "Délais de livraison",
+                "niveau": "Retard non acceptable",
+                "note": 0
+              },
+              {
+                "critere": null,
+                "niveau": "Retard acceptable",
+                "note": 15
+              },
+              {
+                "critere": null,
+                "niveau": "Livraison à temps",
+                "note": 25
+              },
+              {
+                "critere": "Modalité de paiement",
+                "niveau": "Au comptant",
+                "note": 5
+              },
+              {
+                "critere": null,
+                "niveau": "Entre 30 et 120 jours",
+                "note": 15
+              },
+              {
+                "critere": null,
+                "niveau": "Plus que 120 jours",
+                "note": 25
+              },
+              {
+                "critere": "Qualité",
+                "niveau": "Produit non conforme",
+                "note": 0
+              },
+              {
+                "critere": null,
+                "niveau": "Produit conforme avec dérogation",
+                "note": 15
+              },
+              {
+                "critere": null,
+                "niveau": "Produit conforme",
+                "note": 25
+              },
+              {
+                "critere": "Respect des exigences SST et ENV",
+                "niveau": "Aucun",
+                "note": 5
+              },
+              {
+                "critere": null,
+                "niveau": "Partiel",
+                "note": 15
+              },
+              {
+                "critere": null,
+                "niveau": "Total",
+                "note": 25
+              }
+            ]
+          },
+          {
+            "id": "acceptation",
+            "kind": "static",
+            "tone": "legend",
+            "text": "Note d'acceptation (modèle) : > 20 accepté ; entre 15 et 20 accepté sous réserve ; < 15 écarté.\nNote d'acceptation (exemplaires remplis) : > 70 performant ; entre 50 et 70 moyennement performant ; < 50 non performant (à écarter)."
+          },
+          {
+            "id": "commandes",
+            "kind": "table",
+            "initialRows": 1,
+            "headerGroups": [
+              {
+                "label": "Définition commande",
+                "span": 6
+              },
+              {
+                "label": "Délai",
+                "span": 2
+              },
+              {
+                "label": "Réception",
+                "span": 3
+              },
+              {
+                "label": "Évaluation fournisseurs",
+                "span": 6
+              },
+              {
+                "label": "",
+                "span": 1
+              }
+            ],
+            "columns": [
+              {
+                "key": "dateCde",
+                "label": "Date Cde",
+                "type": "flexDate"
+              },
+              {
+                "key": "numBon",
+                "label": "N° Bon Cde",
+                "type": "text"
+              },
+              {
+                "key": "fournisseur",
+                "label": "Fournisseur",
+                "type": "text"
+              },
+              {
+                "key": "produits",
+                "label": "Produits achetés",
+                "type": "longtext"
+              },
+              {
+                "key": "prixUnitaire",
+                "label": "Prix unitaire",
+                "type": "numberOrText"
+              },
+              {
+                "key": "quantite",
+                "label": "Quantité",
+                "type": "numberOrText"
+              },
+              {
+                "key": "datePrevue",
+                "label": "Date prévue",
+                "type": "flexDate"
+              },
+              {
+                "key": "delaiCNC",
+                "label": "C/NC",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "C",
+                    "label": "C"
+                  },
+                  {
+                    "value": "NC",
+                    "label": "NC"
+                  }
+                ]
+              },
+              {
+                "key": "dateReception",
+                "label": "Date réception",
+                "type": "flexDate"
+              },
+              {
+                "key": "quantiteRecue",
+                "label": "Quantité reçue",
+                "type": "numberOrText"
+              },
+              {
+                "key": "receptionCNC",
+                "label": "C/NC",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "C",
+                    "label": "C"
+                  },
+                  {
+                    "value": "NC",
+                    "label": "NC"
+                  }
+                ]
+              },
+              {
+                "key": "prix",
+                "label": "prix",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "5",
+                    "label": "5 – Le plus cher",
+                    "score": 5
+                  },
+                  {
+                    "value": "15",
+                    "label": "15 – Le prix moyen",
+                    "score": 15
+                  },
+                  {
+                    "value": "25",
+                    "label": "25 – Le moins cher",
+                    "score": 25
+                  }
+                ]
+              },
+              {
+                "key": "delais",
+                "label": "Délais de livraison",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "0",
+                    "label": "0 – Retard non acceptable",
+                    "score": 0
+                  },
+                  {
+                    "value": "15",
+                    "label": "15 – Retard acceptable",
+                    "score": 15
+                  },
+                  {
+                    "value": "25",
+                    "label": "25 – Livraison à temps",
+                    "score": 25
+                  }
+                ]
+              },
+              {
+                "key": "paiement",
+                "label": "Modalité de paiement",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "5",
+                    "label": "5 – Au comptant",
+                    "score": 5
+                  },
+                  {
+                    "value": "15",
+                    "label": "15 – Entre 30 et 120 jours",
+                    "score": 15
+                  },
+                  {
+                    "value": "25",
+                    "label": "25 – Plus que 120 jours",
+                    "score": 25
+                  }
+                ]
+              },
+              {
+                "key": "qualite",
+                "label": "Qualité",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "0",
+                    "label": "0 – Produit non conforme",
+                    "score": 0
+                  },
+                  {
+                    "value": "15",
+                    "label": "15 – Produit conforme avec dérogation",
+                    "score": 15
+                  },
+                  {
+                    "value": "25",
+                    "label": "25 – Produit conforme",
+                    "score": 25
+                  }
+                ]
+              },
+              {
+                "key": "sstEnv",
+                "label": "Respect des exigences SST et ENV",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "5",
+                    "label": "5 – Aucun",
+                    "score": 5
+                  },
+                  {
+                    "value": "15",
+                    "label": "15 – Partiel",
+                    "score": 15
+                  },
+                  {
+                    "value": "25",
+                    "label": "25 – Total",
+                    "score": 25
+                  }
+                ]
+              },
+              {
+                "key": "moyenne",
+                "label": "Moyenne (Somme des notes /5)",
+                "type": "calculated",
+                "formula": "SUM(prix,delais,paiement,qualite,sstEnv)/125",
+                "sourceFormula": "=SUM(J28:N28)/125",
+                "format": "percent",
+                "blankWhenInputsBlank": true
+              },
+              {
+                "key": "decision",
+                "label": "Décision",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "performant",
+                    "label": "Performant"
+                  },
+                  {
+                    "value": "moyen",
+                    "label": "Moyennement performant"
+                  },
+                  {
+                    "value": "non_performant",
+                    "label": "Non performant"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

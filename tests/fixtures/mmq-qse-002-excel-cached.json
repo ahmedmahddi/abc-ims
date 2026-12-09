@@ -1,0 +1,263 @@
+{
+ "zone_parc": [
+  {
+   "C1": 18,
+   "Priorite1": 2,
+   "C2": 0
+  },
+  {
+   "C1": 27,
+   "Priorite1": 2,
+   "C2": null
+  },
+  {
+   "C1": 36,
+   "Priorite1": 2,
+   "C2": null
+  },
+  {
+   "C1": 18,
+   "Priorite1": 2,
+   "C2": null
+  },
+  {
+   "C1": 48,
+   "Priorite1": 1,
+   "C2": null
+  },
+  {
+   "C1": 144,
+   "Priorite1": 1,
+   "C2": null
+  },
+  {
+   "C1": 24,
+   "Priorite1": 2,
+   "C2": null
+  },
+  {
+   "C1": 24,
+   "Priorite1": 2,
+   "C2": null
+  },
+  {
+   "C1": 12,
+   "Priorite1": 3,
+   "C2": null
+  },
+  {
+   "C1": 9,
+   "Priorite1": 3,
+   "C2": null
+  },
+  {
+   "C1": 36,
+   "Priorite1": 2,
+   "C2": null
+  },
+  {
+   "C1": 72,
+   "Priorite1": 1,
+   "C2": null
+  },
+  {
+   "C1": 18,
+   "Priorite1": 2,
+   "C2": null
+  },
+  {
+   "C1": 24,
+   "Priorite1": 2,
+   "C2": null
+  },
+  {
+   "C1": 12,
+   "Priorite1": 3,
+   "C2": null
+  },
+  {
+   "C1": 6,
+   "Priorite1": 3,
+   "C2": null
+  },
+  {
+   "C1": 48,
+   "Priorite1": 1,
+   "C2": null
+  },
+  {
+   "C1": 24,
+   "Priorite1": 2,
+   "C2": null
+  },
+  {
+   "C1": 24,
+   "Priorite1": 2,
+   "C2": null
+  },
+  {
+   "C1": 24,
+   "Priorite1": 2,
+   "C2": null
+  },
+  {
+   "C1": 24,
+   "Priorite1": 2,
+   "C2": null
+  },
+  {
+   "C1": 48,
+   "Priorite1": 1,
+   "C2": null
+  },
+  {
+   "C1": 48,
+   "Priorite1": 1,
+   "C2": null
+  }
+ ],
+ "zone_administration": [
+  {
+   "C1": 24,
+   "Priorite1": 2
+  },
+  {
+   "C1": 24,
+   "Priorite1": 2
+  },
+  {
+   "C1": 24,
+   "Priorite1": 2
+  },
+  {
+   "C1": 24,
+   "Priorite1": 2
+  },
+  {
+   "C1": 24,
+   "Priorite1": 2
+  },
+  {
+   "C1": 6,
+   "Priorite1": 3
+  },
+  {
+   "C1": 24,
+   "Priorite1": 2
+  }
+ ],
+ "zone_chantier": [
+  {
+   "C1": 54,
+   "Priorite1": 1
+  },
+  {
+   "C1": 54,
+   "Priorite1": 1
+  },
+  {
+   "C1": 24,
+   "Priorite1": 2
+  },
+  {
+   "C1": 24,
+   "Priorite1": 2
+  },
+  {
+   "C1": 6,
+   "Priorite1": 3
+  },
+  {
+   "C1": 6,
+   "Priorite1": 3
+  },
+  {
+   "C1": 6,
+   "Priorite1": 3
+  },
+  {
+   "C1": 18,
+   "Priorite1": 2
+  },
+  {
+   "C1": 36,
+   "Priorite1": 2
+  },
+  {
+   "C1": 24,
+   "Priorite1": 2
+  },
+  {
+   "C1": 6,
+   "Priorite1": 3
+  },
+  {
+   "C1": 9,
+   "Priorite1": 3
+  },
+  {
+   "C1": 9,
+   "Priorite1": 3
+  },
+  {
+   "C1": 12,
+   "Priorite1": 3
+  },
+  {
+   "C1": 36,
+   "Priorite1": 2
+  },
+  {
+   "C1": 48,
+   "Priorite1": 1
+  },
+  {
+   "C1": 72.00000000000001,
+   "Priorite1": 1
+  }
+ ],
+ "zone_trafic": [
+  {
+   "C1": 48,
+   "Priorite1": 1,
+   "C2": 0,
+   "Priorite2": 3
+  },
+  {
+   "C1": 24,
+   "Priorite1": 2,
+   "C2": 0,
+   "Priorite2": 3
+  },
+  {
+   "C1": 48,
+   "Priorite1": 1,
+   "C2": 0,
+   "Priorite2": 3
+  },
+  {
+   "C1": 48,
+   "Priorite1": 1,
+   "C2": 0,
+   "Priorite2": 3
+  },
+  {
+   "C1": 12,
+   "Priorite1": 3,
+   "C2": 0,
+   "Priorite2": 3
+  },
+  {
+   "C1": 12,
+   "Priorite1": 3,
+   "C2": 0,
+   "Priorite2": 3
+  },
+  {
+   "C1": 12,
+   "Priorite1": 3,
+   "C2": 0,
+   "Priorite2": 3
+  }
+ ]
+}

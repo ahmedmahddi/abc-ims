@@ -1,0 +1,70 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { db } from "@/db/client";
+import { getClientBySlug, getTemplate, listDocumentsForTemplateFamily, templateHistory } from "@/db/repo";
+import { newDocumentAction } from "@/app/actions";
+import { emptyInstance } from "@/core/instance";
+import { PrintView } from "@/components/PrintView";
+
+export const dynamic = "force-dynamic";
+
+export default async function TemplatePage(props: { params: Promise<{ client: string; templateId: string }> }) {
+  const { client: slug, templateId } = await props.params;
+  const client = getClientBySlug(db(), slug);
+  const t = getTemplate(db(), templateId);
+  if (!client || !t || t.clientId !== client.id) notFound();
+  const docs = listDocumentsForTemplateFamily(db(), t.familyId);
+  const history = templateHistory(db(), t.familyId);
+  const meta = { clientName: client.name, code: t.code, version: t.version, templateDate: t.documentDate };
+
+  return (
+    <main className="shell">
+      <header className="topbar">
+        <Link href="/" className="brand">Documents QSE</Link>
+        <span className="crumb">/ <Link href={`/c/${slug}`}>{client.name}</Link> / {t.code}</span>
+      </header>
+      <div className="content">
+        <h1>{t.code} — {t.title}</h1>
+        <p className="muted">Modèle v{t.version} · {t.documentDate} · {t.status === "current" ? "version en vigueur" : "version remplacée"}</p>
+        <form action={newDocumentAction}>
+          <input type="hidden" name="templateId" value={t.id} />
+          <button className="btn btn-primary">Nouveau document à partir de ce modèle</button>
+        </form>
+
+        {t.definition.notes && (
+          <details className="notes" open>
+            <summary>Notes du consultant (non imprimées)</summary>
+            <ul>{t.definition.notes.map((n) => <li key={n}>{n}</li>)}</ul>
+          </details>
+        )}
+
+        <h2>Documents créés ({docs.length})</h2>
+        <table className="list">
+          <thead><tr><th>Titre</th><th>Version du modèle</th><th>Date du document</th><th>Modifié</th></tr></thead>
+          <tbody>
+            {docs.map(({ doc, version }) => (
+              <tr key={doc.id}>
+                <td><Link href={`/d/${doc.id}`}>{doc.title}</Link></td>
+                <td>v{version}</td>
+                <td>{doc.documentDate}</td>
+                <td>{new Date(doc.updatedAt).toLocaleString("fr-FR")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        {history.length > 1 && (
+          <>
+            <h2>Versions du modèle</h2>
+            <ul>{history.map((h) => <li key={h.id}>v{h.version} · {h.documentDate} · {h.status}</li>)}</ul>
+          </>
+        )}
+
+        <h2>Aperçu du modèle vierge</h2>
+        <div className="preview">
+          <PrintView def={t.definition} meta={meta} data={emptyInstance(t.definition)} title={`${t.code} (vierge)`} toolbar={false} />
+        </div>
+      </div>
+    </main>
+  );
+}

@@ -1,0 +1,500 @@
+{
+  "code": "ID-QSE-007",
+  "title": "Rapport HSE mensuel – inspection Administration et Parc",
+  "version": "02",
+  "documentDate": "14/10/2025",
+  "folder": "Application 2025/9-Inspection (Administration et Parc)",
+  "definition": {
+    "schemaVersion": 1,
+    "kind": "report",
+    "languages": [
+      "fr"
+    ],
+    "page": {
+      "orientation": "portrait",
+      "dir": "ltr"
+    },
+    "cartouche": {
+      "title": "Rapport HSE (Mensuel)"
+    },
+    "notes": [
+      "Source EBA-196 (modèle v02 vierge, 24 critères Administration, 46 Parc). Les rapports de juin à septembre ont été faits sur v00 (42 critères Parc).",
+      "Taux de section = Conformes / (Conformes + Non conformes). Taux global = moyenne des deux taux (méthode constatée en juin et juillet). Question ouverte : ou taux poolé ?",
+      "Responsable : 'QSE' pré-imprimé dans la source ; laissé vide ici (exemple ou valeur par défaut ? à confirmer)."
+    ],
+    "tabs": [
+      {
+        "id": "rapport",
+        "name": "Rapport",
+        "blocks": [
+          {
+            "id": "entete",
+            "kind": "fields",
+            "columns": 3,
+            "fields": [
+              {
+                "key": "date",
+                "label": "Date",
+                "type": "date"
+              },
+              {
+                "key": "numero",
+                "label": "Inspection N°",
+                "type": "text"
+              },
+              {
+                "key": "responsable",
+                "label": "Responsable",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "id": "admin",
+            "kind": "checklist",
+            "title": "Administration",
+            "domainLabel": "Domaine",
+            "itemLabel": "Critère d'inspection",
+            "options": [
+              {
+                "value": "C",
+                "label": "Conforme"
+              },
+              {
+                "value": "NC",
+                "label": "Non conforme"
+              }
+            ],
+            "observations": true,
+            "groups": [
+              {
+                "label": "Électricité & Sécurité électrique",
+                "items": [
+                  {
+                    "id": "admin1",
+                    "text": "Absence de fils dénudés, rallonges ou branchements dangereux"
+                  },
+                  {
+                    "id": "admin2",
+                    "text": "Prises, interrupteurs et luminaires en bon état"
+                  },
+                  {
+                    "id": "admin3",
+                    "text": "Disjoncteurs et tableau électrique accessibles et étiquetés"
+                  },
+                  {
+                    "id": "admin4",
+                    "text": "Extincteur approprié disponible à proximité et contrôlé"
+                  }
+                ]
+              },
+              {
+                "label": "Hygiène & Propreté",
+                "items": [
+                  {
+                    "id": "admin5",
+                    "text": "Bureaux, couloirs et espaces communs propres et rangés"
+                  },
+                  {
+                    "id": "admin6",
+                    "text": "Sanitaires propres, approvisionnés (papier, savon, essuie-mains)"
+                  },
+                  {
+                    "id": "admin7",
+                    "text": "Produits de nettoyage étiquetés, rangés et hors de portée non autorisée"
+                  },
+                  {
+                    "id": "admin8",
+                    "text": "Sols et surfaces désinfectés régulièrement"
+                  }
+                ]
+              },
+              {
+                "label": "Conditions de travail & Confort",
+                "items": [
+                  {
+                    "id": "admin9",
+                    "text": "Éclairage suffisant et fonctionnel (naturel et artificiel)"
+                  },
+                  {
+                    "id": "admin10",
+                    "text": "Ventilation correcte (fenêtres ouvrantes ou climatisation)"
+                  },
+                  {
+                    "id": "admin11",
+                    "text": "Température adaptée selon la saison"
+                  },
+                  {
+                    "id": "admin12",
+                    "text": "Meubles bureautiques ergonomiques et en bon état (chaises réglables, bureaux adaptés)"
+                  },
+                  {
+                    "id": "admin13",
+                    "text": "Niveau sonore acceptable (absence de nuisances sonores)"
+                  }
+                ]
+              },
+              {
+                "label": "Sécurité incendie & évacuation",
+                "items": [
+                  {
+                    "id": "admin14",
+                    "text": "Plans d’évacuation affichés et visibles"
+                  },
+                  {
+                    "id": "admin15",
+                    "text": "Issues de secours dégagées et signalées"
+                  },
+                  {
+                    "id": "admin16",
+                    "text": "Extincteurs accessibles et contrôlés périodiquement"
+                  },
+                  {
+                    "id": "admin17",
+                    "text": "Éclairage de secours opérationnel"
+                  }
+                ]
+              },
+              {
+                "label": "Gestion des déchets & environnement",
+                "items": [
+                  {
+                    "id": "admin18",
+                    "text": "Poubelles disponibles dans les bureaux et sanitaires"
+                  },
+                  {
+                    "id": "admin19",
+                    "text": "Vidage régulier des poubelles"
+                  },
+                  {
+                    "id": "admin20",
+                    "text": "Tri sélectif mis en place (papier, plastique, organique, etc.)"
+                  },
+                  {
+                    "id": "admin21",
+                    "text": "Absence d’odeurs ou de déchets accumulés"
+                  }
+                ]
+              },
+              {
+                "label": "Organisation & documents",
+                "items": [
+                  {
+                    "id": "admin22",
+                    "text": "Documents classés et archivés correctement"
+                  },
+                  {
+                    "id": "admin23",
+                    "text": "Absence de papiers ou dossiers éparpillés sur les bureaux"
+                  },
+                  {
+                    "id": "admin24",
+                    "text": "Accès sécurisé aux documents confidentiels"
+                  }
+                ]
+              }
+            ],
+            "rate": {
+              "label": "Taux de conformité",
+              "numerator": "C",
+              "denominator": [
+                "C",
+                "NC"
+              ],
+              "format": "percent"
+            }
+          },
+          {
+            "id": "parc",
+            "kind": "checklist",
+            "title": "Parc",
+            "domainLabel": "Domaine",
+            "itemLabel": "Critère d'inspection",
+            "options": [
+              {
+                "value": "C",
+                "label": "Conforme"
+              },
+              {
+                "value": "NC",
+                "label": "Non conforme"
+              }
+            ],
+            "observations": true,
+            "groups": [
+              {
+                "label": "Etat de sol",
+                "items": [
+                  {
+                    "id": "parc1",
+                    "text": "État du sol (pas de trous, flaques, obstacles ou débris risquant de provoquer une chute)"
+                  },
+                  {
+                    "id": "parc2",
+                    "text": "Sol sec, sans huile ni poussière excessive (prévention glissades/chutes)"
+                  }
+                ]
+              },
+              {
+                "label": "Station de lavage",
+                "items": [
+                  {
+                    "id": "parc3",
+                    "text": "Aire de lavage propre et fonctionnelle"
+                  },
+                  {
+                    "id": "parc4",
+                    "text": "Présence d’un système de récupération/traitement des eaux usées"
+                  },
+                  {
+                    "id": "parc5",
+                    "text": "Produits de lavage stockés et étiquetés correctement"
+                  },
+                  {
+                    "id": "parc6",
+                    "text": "Équipements en bon état (pompes, tuyaux, pistolets)"
+                  }
+                ]
+              },
+              {
+                "label": "Zone distribution gasoil",
+                "items": [
+                  {
+                    "id": "parc7",
+                    "text": "Zone sécurisée, signalisation présente"
+                  },
+                  {
+                    "id": "parc8",
+                    "text": "Absence de fuites ou de déversements"
+                  },
+                  {
+                    "id": "parc9",
+                    "text": "Extincteurs adaptés disponibles et contrôlés"
+                  },
+                  {
+                    "id": "parc10",
+                    "text": "Présence de bacs de rétention si nécessaire"
+                  },
+                  {
+                    "id": "parc11",
+                    "text": "Mise à la terre et dispositifs anti-incendie vérifiés"
+                  }
+                ]
+              },
+              {
+                "label": "Stockage pneus",
+                "items": [
+                  {
+                    "id": "parc12",
+                    "text": "Pneus rangés correctement (pas d’empilement dangereux)"
+                  },
+                  {
+                    "id": "parc13",
+                    "text": "Zone aérée et dégagée de toute source de chaleur"
+                  },
+                  {
+                    "id": "parc14",
+                    "text": "Absence de gîtes à eau stagnante (risque moustiques/incendie)"
+                  }
+                ]
+              },
+              {
+                "label": "Stockage huiles et lubrifiants",
+                "items": [
+                  {
+                    "id": "parc15",
+                    "text": "Bidons/tonnelets fermés, étiquetés et rangés"
+                  },
+                  {
+                    "id": "parc16",
+                    "text": "Présence de bacs de rétention sous les fûts"
+                  },
+                  {
+                    "id": "parc17",
+                    "text": "Absence de fuites et sol propre"
+                  },
+                  {
+                    "id": "parc18",
+                    "text": "Zone ventilée et signalisation appropriée"
+                  }
+                ]
+              },
+              {
+                "label": "Stockage pièces de rechange",
+                "items": [
+                  {
+                    "id": "parc19",
+                    "text": "Pièces rangées par catégorie et en bon état"
+                  },
+                  {
+                    "id": "parc20",
+                    "text": "Absence d’encombrement dans les allées"
+                  },
+                  {
+                    "id": "parc21",
+                    "text": "Produits dangereux stockés séparément avec sécurité"
+                  },
+                  {
+                    "id": "parc22",
+                    "text": "Registre de stock mis à jour"
+                  }
+                ]
+              },
+              {
+                "label": "Atelier réparation",
+                "items": [
+                  {
+                    "id": "parc23",
+                    "text": "Outillage rangé et en bon état"
+                  },
+                  {
+                    "id": "parc24",
+                    "text": "Sol dégagé de tout obstacle ou fuite d’huile"
+                  },
+                  {
+                    "id": "parc25",
+                    "text": "Aspiration ou ventilation suffisante (fumées, poussières)"
+                  },
+                  {
+                    "id": "parc26",
+                    "text": "Équipements de protection disponibles (EPI, gants, lunettes, etc.)"
+                  }
+                ]
+              },
+              {
+                "label": "Atelier peinture",
+                "items": [
+                  {
+                    "id": "parc27",
+                    "text": "Cabine de peinture conforme et ventilée"
+                  },
+                  {
+                    "id": "parc28",
+                    "text": "Stockage des solvants/peintures en armoire ventilée et fermée"
+                  },
+                  {
+                    "id": "parc29",
+                    "text": "Port obligatoire des EPI (masques, gants)"
+                  },
+                  {
+                    "id": "parc30",
+                    "text": "Absence de déchets chimiques non gérés"
+                  }
+                ]
+              },
+              {
+                "label": "Vestiaires / sanitaires",
+                "items": [
+                  {
+                    "id": "parc31",
+                    "text": "Vestiaires propres et équipés (casiers individuels)"
+                  },
+                  {
+                    "id": "parc32",
+                    "text": "Sanitaires propres, approvisionnés (papier, savon, essuie-mains)"
+                  }
+                ]
+              },
+              {
+                "label": "Réfectoire / salle de repos",
+                "items": [
+                  {
+                    "id": "parc33",
+                    "text": "Propreté générale et tables en bon état"
+                  },
+                  {
+                    "id": "parc34",
+                    "text": "Présence de poubelles vidées régulièrement"
+                  },
+                  {
+                    "id": "parc35",
+                    "text": "Équipements disponibles (réfrigérateur,) en bon état"
+                  },
+                  {
+                    "id": "parc36",
+                    "text": "Respect des règles d’hygiène alimentaire"
+                  }
+                ]
+              },
+              {
+                "label": "Sécurité incendie & évacuation",
+                "items": [
+                  {
+                    "id": "parc37",
+                    "text": "Extincteurs adaptés et contrôlés"
+                  },
+                  {
+                    "id": "parc38",
+                    "text": "Issues de secours dégagées et signalées"
+                  },
+                  {
+                    "id": "parc39",
+                    "text": "Plans d’évacuation affichés"
+                  },
+                  {
+                    "id": "parc40",
+                    "text": "Exercices d’évacuation réalisés périodiquement"
+                  }
+                ]
+              },
+              {
+                "label": "Gestion des déchets",
+                "items": [
+                  {
+                    "id": "parc41",
+                    "text": "Présence de bacs/poubelles identifiés (ferraille, plastiques, huiles usées, déchets dangereux)"
+                  },
+                  {
+                    "id": "parc42",
+                    "text": "Respect de la procédure de tri"
+                  },
+                  {
+                    "id": "parc43",
+                    "text": "Vidage régulier et suivi des déchets"
+                  },
+                  {
+                    "id": "parc44",
+                    "text": "Stockage temporaire des huiles usées en rétention"
+                  },
+                  {
+                    "id": "parc45",
+                    "text": "Stockage ventilé et sécurisé des chiffons et sables souillés"
+                  },
+                  {
+                    "id": "parc46",
+                    "text": "Contrats de collecte avec prestataire agréé"
+                  }
+                ]
+              }
+            ],
+            "rate": {
+              "label": "Taux de conformité",
+              "numerator": "C",
+              "denominator": [
+                "C",
+                "NC"
+              ],
+              "format": "percent"
+            }
+          },
+          {
+            "id": "global",
+            "kind": "fields",
+            "columns": 1,
+            "fields": [
+              {
+                "key": "tauxGlobal",
+                "label": "Taux de conformité global",
+                "type": "calculated",
+                "formula": "AVERAGE(rate_admin, rate_parc)",
+                "format": "percent",
+                "blankWhenInputsBlank": true,
+                "sourceFormula": "(saisi à la main dans la source : moyenne des deux taux)"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

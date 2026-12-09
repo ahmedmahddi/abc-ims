@@ -1,0 +1,1860 @@
+{
+  "code": "MMQ-QSE-002",
+  "title": "Manuel d'analyse des dangers SST",
+  "version": "00",
+  "documentDate": "30/06/2025",
+  "folder": "Application 2025/2-Analyse des risques-dangers-aspects-opportunités",
+  "definition": {
+    "schemaVersion": 1,
+    "kind": "matrix",
+    "languages": [
+      "fr"
+    ],
+    "page": {
+      "orientation": "landscape",
+      "dir": "ltr"
+    },
+    "cartouche": {
+      "title": "MANUEL D'IDENTIFICATION DES DANGERS SST"
+    },
+    "notes": [
+      "Source EBA-051. Formules reproduites telles quelles (traduites colonne par colonne).",
+      "Signalé, non corrigé : C1 = 3·G·P·M (les poids s'annulent) ; seuils de Trafic routier priorité 2 (<8, <24, >23) différents des autres onglets ; légende 'Supérieur à 37' vs formule '>36'.",
+      "Choix par défaut (question ouverte) : C et Priorité restent vides tant que G/P/M sont vides (Excel afficherait 0 et 3)."
+    ],
+    "tabs": [
+      {
+        "id": "garde",
+        "name": "Page de garde",
+        "orientation": "portrait",
+        "blocks": [
+          {
+            "id": "garde",
+            "kind": "fields",
+            "columns": 2,
+            "fields": [
+              {
+                "key": "dateCreation",
+                "label": "Date de création",
+                "type": "date"
+              },
+              {
+                "key": "dateRevue",
+                "label": "Date de revue",
+                "type": "date"
+              },
+              {
+                "key": "redacteur",
+                "label": "Rédacteur",
+                "type": "text"
+              },
+              {
+                "key": "verificateur",
+                "label": "Vérificateur et approbateur",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "id": "garde_contenu",
+            "kind": "static",
+            "text": "Contenu:\nFeuil 1 : Page de garde\nFeuil 2 : Procédure d'identification des dangers\nFeuil 3 : Critères\nFeuil 4 : Administration\nFeuil 5 : Parc\nFeuil 6 : Chantier\nFeuil 7: Routier\nFeuil 8: Opportunités"
+          }
+        ]
+      },
+      {
+        "id": "procedure",
+        "name": "Procédure",
+        "orientation": "portrait",
+        "blocks": [
+          {
+            "id": "procedure_texte",
+            "kind": "richtext",
+            "label": "Procédure d'identification et d'évaluation des dangers SST",
+            "minLines": 20
+          }
+        ]
+      },
+      {
+        "id": "critere_sst",
+        "name": "Critère SST",
+        "orientation": "portrait",
+        "blocks": [
+          {
+            "id": "crit_g",
+            "kind": "table",
+            "title": "Gravité (G)",
+            "readOnly": true,
+            "initialRows": 0,
+            "columns": [
+              {
+                "key": "critere",
+                "label": "Critères",
+                "type": "longtext"
+              },
+              {
+                "key": "note",
+                "label": "Facteur « G »",
+                "type": "number"
+              }
+            ],
+            "templateRows": [
+              {
+                "critere": "Faible: Accident de travail ou maladie professionnel sans arret de travail",
+                "note": 1
+              },
+              {
+                "critere": "Moyen: Accident de travail ou maladie professionnel avec arret de travail",
+                "note": 2
+              },
+              {
+                "critere": "Grave: Accident de travail ou maladie professionnel entrainant une incapacité permanante",
+                "note": 3
+              },
+              {
+                "critere": "Très Grave:Accident de travail ou maladie professionnel mortel",
+                "note": 4
+              }
+            ]
+          },
+          {
+            "id": "crit_p",
+            "kind": "table",
+            "title": "Propabilité  d'exposition (P)",
+            "readOnly": true,
+            "initialRows": 0,
+            "columns": [
+              {
+                "key": "critere",
+                "label": "Critères",
+                "type": "longtext"
+              },
+              {
+                "key": "note",
+                "label": "Facteur « P»",
+                "type": "number"
+              }
+            ],
+            "templateRows": [
+              {
+                "critere": "Très rare 1 fois par an ou jamais",
+                "note": 1
+              },
+              {
+                "critere": "Rare 1 fois par mois",
+                "note": 2
+              },
+              {
+                "critere": "Fréquente 1 fois par semaine",
+                "note": 3
+              },
+              {
+                "critere": "Très fréquente 1 fois par jour",
+                "note": 4
+              }
+            ]
+          },
+          {
+            "id": "crit_m",
+            "kind": "table",
+            "title": "Critère de la maîtrise (M)",
+            "readOnly": true,
+            "initialRows": 0,
+            "columns": [
+              {
+                "key": "details",
+                "label": "Détails",
+                "type": "longtext"
+              },
+              {
+                "key": "note",
+                "label": "Note",
+                "type": "number"
+              }
+            ],
+            "templateRows": [
+              {
+                "details": "Protection collective fixe et permanente\nEquipement adéquat et paré.\nMaintenance préventive de matériels",
+                "note": 1
+              },
+              {
+                "details": "Protection collective mobile. Equipement de protection efficace mais peu confortable\nMode opératoire et/ou consignes connues mais non affichés.\nNiveau d'entretien des matériels corrects",
+                "note": 2
+              },
+              {
+                "details": "Consigne opératoires insuffisantes.\nEquipement non optimal et/ou non porté.\nNiveau d'entretien des matériels aléatoire.\nProtection de l'outil de travail existante mai peu efficace",
+                "note": 3
+              },
+              {
+                "details": "Risque non connu.\nAucune action prise\nAucune formation sécurité, aucune protection.\nEquipement non adapté et/ou non porté.\nUtilisation non adaptée du matériel. \nMatériel peu ou pas entretenu.",
+                "note": 4
+              }
+            ]
+          },
+          {
+            "id": "crit_formules",
+            "kind": "static",
+            "tone": "legend",
+            "text": "C1 = (G*0,5) X (P*0,3) X (M*0,2) X 100\nC2 = (G*0,5) X (P*0,3) X (N*0,2) X 100"
+          },
+          {
+            "id": "crit_n",
+            "kind": "table",
+            "title": "Niveau de maitrise (N)",
+            "readOnly": true,
+            "initialRows": 0,
+            "columns": [
+              {
+                "key": "critere",
+                "label": "Critères",
+                "type": "longtext"
+              },
+              {
+                "key": "note",
+                "label": "Facteur «N »",
+                "type": "number"
+              }
+            ],
+            "templateRows": [
+              {
+                "critere": "Prévention régulière/protection intrinseque",
+                "note": 1
+              },
+              {
+                "critere": "Formation / sensibilisation réalisée mais non  efficace /protection non efficace",
+                "note": 2
+              },
+              {
+                "critere": "Action planifiée non réalisée (Pas de formation / Pas de senisibilisation, pas de protection…)",
+                "note": 3
+              }
+            ]
+          },
+          {
+            "id": "crit_eff1",
+            "kind": "table",
+            "title": "Efficacité (premiere  révaluation)",
+            "readOnly": true,
+            "initialRows": 0,
+            "columns": [
+              {
+                "key": "critere",
+                "label": "Critères",
+                "type": "text"
+              },
+              {
+                "key": "note",
+                "label": "Note E",
+                "type": "number"
+              }
+            ],
+            "templateRows": [
+              {
+                "critere": "Risque danger maitrisé C1<C2",
+                "note": 1
+              },
+              {
+                "critere": "Danger moyennement maitrisé  C2=C1",
+                "note": 0.5
+              },
+              {
+                "critere": "Danger non maitrisé C2>C1",
+                "note": 0
+              }
+            ]
+          },
+          {
+            "id": "crit_eff2",
+            "kind": "table",
+            "title": "Efficacité (Deuxieme révaluation)",
+            "readOnly": true,
+            "initialRows": 0,
+            "columns": [
+              {
+                "key": "critere",
+                "label": "Critères",
+                "type": "text"
+              },
+              {
+                "key": "note",
+                "label": "Note E",
+                "type": "number"
+              }
+            ],
+            "templateRows": [
+              {
+                "critere": "Danger moyennement maitrisé  C2<C3",
+                "note": 0.5
+              },
+              {
+                "critere": "Dange maitrisé  C2=C3",
+                "note": 1
+              }
+            ]
+          },
+          {
+            "id": "crit_priorite",
+            "kind": "table",
+            "title": "Niveau de priorité",
+            "readOnly": true,
+            "initialRows": 0,
+            "columns": [
+              {
+                "key": "niveau",
+                "label": "Niveau",
+                "type": "text"
+              },
+              {
+                "key": "seuil",
+                "label": "C1",
+                "type": "text"
+              }
+            ],
+            "templateRows": [
+              {
+                "niveau": "P1 Action immédiate",
+                "seuil": "Supérieur à 37"
+              },
+              {
+                "niveau": "P2 Action à court terme",
+                "seuil": "entre 13 et 36"
+              },
+              {
+                "niveau": "P3 Action à moyen terme",
+                "seuil": "<= 12"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "critere_opp",
+        "name": "Critères évaluation opportunité",
+        "orientation": "portrait",
+        "blocks": [
+          {
+            "id": "crit_opp",
+            "kind": "static",
+            "text": "Type de l'opportunité\nNon exploitable (Exemple: Faute de moyen, n'est plus une priorité….)\nExploitable (Valeur ajoutée image de marque / chiffre d'affaire / point de vue organisationnelle….)"
+          }
+        ]
+      },
+      {
+        "id": "parc",
+        "name": "Parc",
+        "orientation": "landscape",
+        "blocks": [
+          {
+            "id": "zone_parc",
+            "kind": "table",
+            "columns": [
+              {
+                "key": "zone",
+                "label": "Zone/Unité d'œuvre",
+                "type": "longtext",
+                "hidden": true
+              },
+              {
+                "key": "activite",
+                "label": "Activité",
+                "type": "longtext",
+                "mergeDown": true
+              },
+              {
+                "key": "danger",
+                "label": "Danger",
+                "type": "longtext"
+              },
+              {
+                "key": "risqueSST",
+                "label": "Risque SST",
+                "type": "longtext"
+              },
+              {
+                "key": "dommage1",
+                "label": "Dommage 1",
+                "type": "longtext"
+              },
+              {
+                "key": "risqueManagement",
+                "label": "Risque management",
+                "type": "longtext"
+              },
+              {
+                "key": "actionPrevention",
+                "label": "Action de prévention",
+                "type": "longtext"
+              },
+              {
+                "key": "G",
+                "label": "G",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  },
+                  {
+                    "value": "4",
+                    "label": "4"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "P",
+                "label": "P",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  },
+                  {
+                    "value": "4",
+                    "label": "4"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "M",
+                "label": "M",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  },
+                  {
+                    "value": "4",
+                    "label": "4"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "C1",
+                "label": "C1",
+                "type": "calculated",
+                "formula": "(M*0.2)*(P*0.3)*(G*0.5)*100",
+                "sourceFormula": "=(J3*0.2)*(I3*0.3)*(H3*0.5)*100",
+                "format": "number",
+                "blankWhenInputsBlank": true
+              },
+              {
+                "key": "Priorite1",
+                "label": "Priorité 1",
+                "type": "calculated",
+                "formula": "IF(C1<=12,3,IF(C1<=36,2,IF(C1>36,1)))",
+                "sourceFormula": "=IF(K3<=12,3,IF(K3<=36,2,IF(K3>36,1)))",
+                "format": "integer",
+                "blankWhenInputsBlank": true,
+                "styles": [
+                  {
+                    "equals": 1,
+                    "tone": "red"
+                  },
+                  {
+                    "equals": 2,
+                    "tone": "orange"
+                  },
+                  {
+                    "equals": 3,
+                    "tone": "green"
+                  }
+                ]
+              },
+              {
+                "key": "actionsApres",
+                "label": "Actions après évaluation de risque",
+                "type": "longtext"
+              },
+              {
+                "key": "responsable",
+                "label": "Responsable",
+                "type": "longtext"
+              },
+              {
+                "key": "echeance",
+                "label": "Échéance",
+                "type": "flexDate",
+                "dateFormat": "mmm-yy"
+              },
+              {
+                "key": "moyenSurveillance",
+                "label": "Moyen de surveillance",
+                "type": "longtext"
+              },
+              {
+                "key": "dateReevaluation",
+                "label": "Date de ré-évaluation",
+                "type": "flexDate",
+                "dateFormat": "dd/mm/yyyy"
+              },
+              {
+                "key": "G_r",
+                "label": "G'",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  },
+                  {
+                    "value": "4",
+                    "label": "4"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "P_r",
+                "label": "P'",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  },
+                  {
+                    "value": "4",
+                    "label": "4"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "N",
+                "label": "N",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "C2",
+                "label": "C2",
+                "type": "calculated",
+                "formula": "(G_r*0.5)*(P_r*0.3)*(N*0.2)*100",
+                "sourceFormula": "=(R3*0.5)*(S3*0.3)*(T3*0.2)*100",
+                "format": "number",
+                "blankWhenInputsBlank": true
+              },
+              {
+                "key": "Priorite2",
+                "label": "Priorité 2",
+                "type": "number",
+                "width": "4rem"
+              },
+              {
+                "key": "efficacite1",
+                "label": "Efficacité 1",
+                "type": "longtext"
+              },
+              {
+                "key": "risqueResiduel",
+                "label": "Risque résiduel",
+                "type": "longtext"
+              },
+              {
+                "key": "cause",
+                "label": "Cause",
+                "type": "longtext"
+              },
+              {
+                "key": "dommage2",
+                "label": "Dommage 2",
+                "type": "longtext"
+              },
+              {
+                "key": "actionsRenforcer",
+                "label": "Actions à envisager ou renforcer",
+                "type": "longtext"
+              },
+              {
+                "key": "responsable2",
+                "label": "Responsable 2",
+                "type": "longtext"
+              },
+              {
+                "key": "echeance2",
+                "label": "Échéance 2",
+                "type": "flexDate",
+                "dateFormat": "mmm-yy"
+              },
+              {
+                "key": "moyenSurveillance_2",
+                "label": "Moyen de surveillance",
+                "type": "longtext"
+              },
+              {
+                "key": "dateReevaluation_2",
+                "label": "Date de ré-évaluation",
+                "type": "flexDate",
+                "dateFormat": "dd/mm/yyyy"
+              },
+              {
+                "key": "G_r_2",
+                "label": "G'",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  },
+                  {
+                    "value": "4",
+                    "label": "4"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "P_r_2",
+                "label": "P'",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  },
+                  {
+                    "value": "4",
+                    "label": "4"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "N_2",
+                "label": "N",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "C3",
+                "label": "C3",
+                "type": "number",
+                "width": "4rem"
+              },
+              {
+                "key": "efficacite3",
+                "label": "Efficacité 3",
+                "type": "longtext"
+              }
+            ],
+            "initialRows": 1
+          }
+        ]
+      },
+      {
+        "id": "administration",
+        "name": "Administration",
+        "orientation": "landscape",
+        "blocks": [
+          {
+            "id": "zone_administration",
+            "kind": "table",
+            "columns": [
+              {
+                "key": "zone",
+                "label": "Zone/unité d'œuvre",
+                "type": "longtext",
+                "mergeDown": true
+              },
+              {
+                "key": "danger",
+                "label": "Danger",
+                "type": "longtext"
+              },
+              {
+                "key": "risqueSST",
+                "label": "Risque SST",
+                "type": "longtext"
+              },
+              {
+                "key": "dommage1",
+                "label": "Dommage 1",
+                "type": "longtext"
+              },
+              {
+                "key": "risqueManagement",
+                "label": "Risque management",
+                "type": "longtext"
+              },
+              {
+                "key": "actionPrevention",
+                "label": "Action de prévention",
+                "type": "longtext"
+              },
+              {
+                "key": "G",
+                "label": "G",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  },
+                  {
+                    "value": "4",
+                    "label": "4"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "P",
+                "label": "P",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  },
+                  {
+                    "value": "4",
+                    "label": "4"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "M",
+                "label": "M",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  },
+                  {
+                    "value": "4",
+                    "label": "4"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "C1",
+                "label": "C1",
+                "type": "calculated",
+                "formula": "(G*0.5)*(P*0.3)*(M*0.2)*100",
+                "sourceFormula": "=(G3*0.5)*(H3*0.3)*(I3*0.2)*100",
+                "format": "number",
+                "blankWhenInputsBlank": true
+              },
+              {
+                "key": "Priorite1",
+                "label": "Priorité 1",
+                "type": "calculated",
+                "formula": "IF(C1<=12,3,IF(C1<=36,2,IF(C1>36,1)))",
+                "sourceFormula": "=IF(J3<=12,3,IF(J3<=36,2,IF(J3>36,1)))",
+                "format": "integer",
+                "blankWhenInputsBlank": true,
+                "styles": [
+                  {
+                    "equals": 1,
+                    "tone": "red"
+                  },
+                  {
+                    "equals": 2,
+                    "tone": "orange"
+                  },
+                  {
+                    "equals": 3,
+                    "tone": "green"
+                  }
+                ]
+              },
+              {
+                "key": "actionsApres",
+                "label": "Actions après évaluation de risque",
+                "type": "longtext"
+              },
+              {
+                "key": "responsable",
+                "label": "Responsable",
+                "type": "longtext"
+              },
+              {
+                "key": "echeance",
+                "label": "Échéance",
+                "type": "flexDate",
+                "dateFormat": "mmm-yy"
+              },
+              {
+                "key": "moyenSurveillance",
+                "label": "Moyen de surveillance",
+                "type": "longtext"
+              },
+              {
+                "key": "dateReevaluation",
+                "label": "Date de ré-évaluation",
+                "type": "flexDate",
+                "dateFormat": "dd/mm/yyyy"
+              },
+              {
+                "key": "G_r",
+                "label": "G'",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  },
+                  {
+                    "value": "4",
+                    "label": "4"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "P_r",
+                "label": "P'",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  },
+                  {
+                    "value": "4",
+                    "label": "4"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "N",
+                "label": "N",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "C2",
+                "label": "C2=\n(P'*G'*N)",
+                "type": "number",
+                "width": "4rem"
+              },
+              {
+                "key": "Priorite2",
+                "label": "Priorité 2",
+                "type": "number",
+                "width": "4rem"
+              },
+              {
+                "key": "efficacite1",
+                "label": "Efficacité 1",
+                "type": "longtext"
+              },
+              {
+                "key": "risqueResiduel",
+                "label": "Risque résiduel",
+                "type": "longtext"
+              },
+              {
+                "key": "dommage2",
+                "label": "Dommage 2",
+                "type": "longtext"
+              },
+              {
+                "key": "actionsRenforcer",
+                "label": "Actions à envisager ou renforcer",
+                "type": "longtext"
+              },
+              {
+                "key": "responsable2",
+                "label": "Responsable 2",
+                "type": "longtext"
+              },
+              {
+                "key": "echeance3",
+                "label": "Échéance 3",
+                "type": "flexDate",
+                "dateFormat": "mmm-yy"
+              }
+            ],
+            "initialRows": 1
+          }
+        ]
+      },
+      {
+        "id": "chantier",
+        "name": "Chantier",
+        "orientation": "landscape",
+        "blocks": [
+          {
+            "id": "zone_chantier",
+            "kind": "table",
+            "columns": [
+              {
+                "key": "activite",
+                "label": "Activité",
+                "type": "longtext",
+                "mergeDown": true
+              },
+              {
+                "key": "danger",
+                "label": "Danger",
+                "type": "longtext"
+              },
+              {
+                "key": "risqueSST",
+                "label": "Risque SST",
+                "type": "longtext"
+              },
+              {
+                "key": "dommage1",
+                "label": "Dommage 1",
+                "type": "longtext"
+              },
+              {
+                "key": "risqueManagement",
+                "label": "Risque management",
+                "type": "longtext"
+              },
+              {
+                "key": "actionPrevention",
+                "label": "Action de prévention",
+                "type": "longtext"
+              },
+              {
+                "key": "G",
+                "label": "G",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  },
+                  {
+                    "value": "4",
+                    "label": "4"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "P",
+                "label": "P",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  },
+                  {
+                    "value": "4",
+                    "label": "4"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "M",
+                "label": "M",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  },
+                  {
+                    "value": "4",
+                    "label": "4"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "C1",
+                "label": "C1",
+                "type": "calculated",
+                "formula": "(M*0.2)*(P*0.3)*(G*0.5)*100",
+                "sourceFormula": "=(I3*0.2)*(H3*0.3)*(G3*0.5)*100",
+                "format": "number",
+                "blankWhenInputsBlank": true
+              },
+              {
+                "key": "Priorite1",
+                "label": "Priorité 1",
+                "type": "calculated",
+                "formula": "IF(C1<=12,3,IF(C1<=36,2,IF(C1>36,1)))",
+                "sourceFormula": "=IF(J3<=12,3,IF(J3<=36,2,IF(J3>36,1)))",
+                "format": "integer",
+                "blankWhenInputsBlank": true,
+                "styles": [
+                  {
+                    "equals": 1,
+                    "tone": "red"
+                  },
+                  {
+                    "equals": 2,
+                    "tone": "orange"
+                  },
+                  {
+                    "equals": 3,
+                    "tone": "green"
+                  }
+                ]
+              },
+              {
+                "key": "actionsApres",
+                "label": "Actions après évaluation de risque",
+                "type": "longtext"
+              },
+              {
+                "key": "responsable",
+                "label": "Responsable",
+                "type": "longtext"
+              },
+              {
+                "key": "echeance",
+                "label": "Échéance",
+                "type": "flexDate",
+                "dateFormat": "mmm-yy"
+              },
+              {
+                "key": "moyenSurveillance",
+                "label": "Moyen de surveillance",
+                "type": "longtext"
+              },
+              {
+                "key": "dateReevaluation",
+                "label": "Date de ré-évaluation",
+                "type": "flexDate",
+                "dateFormat": "dd/mm/yyyy"
+              },
+              {
+                "key": "G_r",
+                "label": "G'",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  },
+                  {
+                    "value": "4",
+                    "label": "4"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "P_r",
+                "label": "P'",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  },
+                  {
+                    "value": "4",
+                    "label": "4"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "N",
+                "label": "N",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "C2",
+                "label": "C2",
+                "type": "number",
+                "width": "4rem"
+              },
+              {
+                "key": "Priorite2",
+                "label": "Priorité 2",
+                "type": "number",
+                "width": "4rem"
+              },
+              {
+                "key": "efficacite1",
+                "label": "Efficacité 1",
+                "type": "longtext"
+              },
+              {
+                "key": "risqueResiduel",
+                "label": "Risque résiduel",
+                "type": "longtext"
+              },
+              {
+                "key": "cause",
+                "label": "Cause",
+                "type": "longtext"
+              },
+              {
+                "key": "dommage2",
+                "label": "Dommage 2",
+                "type": "longtext"
+              },
+              {
+                "key": "actionsRenforcer",
+                "label": "Actions à envisager ou renforcer",
+                "type": "longtext"
+              },
+              {
+                "key": "responsable2",
+                "label": "Responsable 2",
+                "type": "longtext"
+              },
+              {
+                "key": "echeance2",
+                "label": "Échéance 2",
+                "type": "flexDate",
+                "dateFormat": "mmm-yy"
+              },
+              {
+                "key": "moyenSurveillance_2",
+                "label": "Moyen de surveillance",
+                "type": "longtext"
+              },
+              {
+                "key": "dateReevaluation_2",
+                "label": "Date de ré-évaluation",
+                "type": "flexDate",
+                "dateFormat": "dd/mm/yyyy"
+              },
+              {
+                "key": "G_r_2",
+                "label": "G'",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  },
+                  {
+                    "value": "4",
+                    "label": "4"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "P_r_2",
+                "label": "P'",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  },
+                  {
+                    "value": "4",
+                    "label": "4"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "N_2",
+                "label": "N",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "C3",
+                "label": "C3",
+                "type": "number",
+                "width": "4rem"
+              },
+              {
+                "key": "efficacite3",
+                "label": "Efficacité 3",
+                "type": "longtext"
+              }
+            ],
+            "initialRows": 1
+          }
+        ]
+      },
+      {
+        "id": "trafic",
+        "name": "Trafic routier",
+        "orientation": "landscape",
+        "blocks": [
+          {
+            "id": "zone_trafic",
+            "kind": "table",
+            "columns": [
+              {
+                "key": "activite",
+                "label": "Activité",
+                "type": "longtext",
+                "mergeDown": true
+              },
+              {
+                "key": "danger",
+                "label": "Danger",
+                "type": "longtext"
+              },
+              {
+                "key": "risqueSST",
+                "label": "Risque SST",
+                "type": "longtext"
+              },
+              {
+                "key": "dommage1",
+                "label": "Dommage 1",
+                "type": "longtext"
+              },
+              {
+                "key": "risqueManagement",
+                "label": "Risque management",
+                "type": "longtext"
+              },
+              {
+                "key": "actionPrevention",
+                "label": "Action de prévention",
+                "type": "longtext"
+              },
+              {
+                "key": "G",
+                "label": "G",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  },
+                  {
+                    "value": "4",
+                    "label": "4"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "P",
+                "label": "P",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  },
+                  {
+                    "value": "4",
+                    "label": "4"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "M",
+                "label": "M",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  },
+                  {
+                    "value": "4",
+                    "label": "4"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "C1",
+                "label": "C1",
+                "type": "calculated",
+                "formula": "(M*0.2)*(P*0.3)*(G*0.5)*100",
+                "sourceFormula": "=(I3*0.2)*(H3*0.3)*(G3*0.5)*100",
+                "format": "number",
+                "blankWhenInputsBlank": true
+              },
+              {
+                "key": "Priorite1",
+                "label": "Priorité 1",
+                "type": "calculated",
+                "formula": "IF(C1<=12,3,IF(C1<=36,2,IF(C1>36,1)))",
+                "sourceFormula": "=IF(J3<=12,3,IF(J3<=36,2,IF(J3>36,1)))",
+                "format": "integer",
+                "blankWhenInputsBlank": true,
+                "styles": [
+                  {
+                    "equals": 1,
+                    "tone": "red"
+                  },
+                  {
+                    "equals": 2,
+                    "tone": "orange"
+                  },
+                  {
+                    "equals": 3,
+                    "tone": "green"
+                  }
+                ]
+              },
+              {
+                "key": "actionsApres",
+                "label": "Actions après évaluation de risque",
+                "type": "longtext"
+              },
+              {
+                "key": "responsable",
+                "label": "Responsable",
+                "type": "longtext"
+              },
+              {
+                "key": "echeance",
+                "label": "Échéance",
+                "type": "flexDate",
+                "dateFormat": "mmm-yy"
+              },
+              {
+                "key": "moyenSurveillance",
+                "label": "Moyen de surveillance",
+                "type": "longtext"
+              },
+              {
+                "key": "dateReevaluation",
+                "label": "Date de ré-évaluation",
+                "type": "flexDate",
+                "dateFormat": "dd/mm/yyyy"
+              },
+              {
+                "key": "G_r",
+                "label": "G'",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  },
+                  {
+                    "value": "4",
+                    "label": "4"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "P_r",
+                "label": "P'",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  },
+                  {
+                    "value": "4",
+                    "label": "4"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "N",
+                "label": "N",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "C2",
+                "label": "C2",
+                "type": "calculated",
+                "formula": "(N*0.2)*(P_r*0.3)*(G_r*0.5)*100",
+                "sourceFormula": "=(S3*0.2)*(R3*0.3)*(Q3*0.5)*100",
+                "format": "number",
+                "blankWhenInputsBlank": true
+              },
+              {
+                "key": "Priorite2",
+                "label": "Priorité 2",
+                "type": "calculated",
+                "formula": "IF(C2<8,3,IF(C2<24,2,IF(C2>23,1)))",
+                "sourceFormula": "=IF(T3<8,3,IF(T3<24,2,IF(T3>23,1)))",
+                "format": "integer",
+                "blankWhenInputsBlank": true,
+                "styles": [
+                  {
+                    "equals": 1,
+                    "tone": "red"
+                  },
+                  {
+                    "equals": 2,
+                    "tone": "orange"
+                  },
+                  {
+                    "equals": 3,
+                    "tone": "green"
+                  }
+                ]
+              },
+              {
+                "key": "efficacite1",
+                "label": "Efficacité 1",
+                "type": "longtext"
+              },
+              {
+                "key": "risqueResiduel",
+                "label": "Risque résiduel",
+                "type": "longtext"
+              },
+              {
+                "key": "dommage2",
+                "label": "Dommage 2",
+                "type": "longtext"
+              },
+              {
+                "key": "actionsRenforcer",
+                "label": "Actions à envisager ou renforcer",
+                "type": "longtext"
+              },
+              {
+                "key": "responsable2",
+                "label": "Responsable 2",
+                "type": "longtext"
+              },
+              {
+                "key": "echeance2",
+                "label": "Échéance 2",
+                "type": "flexDate",
+                "dateFormat": "mmm-yy"
+              },
+              {
+                "key": "moyenSurveillance_2",
+                "label": "Moyen de surveillance",
+                "type": "longtext"
+              },
+              {
+                "key": "dateReevaluation_2",
+                "label": "Date de ré-évaluation",
+                "type": "flexDate",
+                "dateFormat": "dd/mm/yyyy"
+              },
+              {
+                "key": "G_r_2",
+                "label": "G'",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  },
+                  {
+                    "value": "4",
+                    "label": "4"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "P_r_2",
+                "label": "P'",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  },
+                  {
+                    "value": "4",
+                    "label": "4"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "N_2",
+                "label": "N",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "1",
+                    "label": "1"
+                  },
+                  {
+                    "value": "2",
+                    "label": "2"
+                  },
+                  {
+                    "value": "3",
+                    "label": "3"
+                  }
+                ],
+                "width": "3.2rem"
+              },
+              {
+                "key": "C3",
+                "label": "C3",
+                "type": "number",
+                "width": "4rem"
+              },
+              {
+                "key": "efficacite3",
+                "label": "Efficacité 3",
+                "type": "longtext"
+              }
+            ],
+            "initialRows": 1
+          }
+        ]
+      },
+      {
+        "id": "opportunites",
+        "name": "Opportunités",
+        "orientation": "landscape",
+        "blocks": [
+          {
+            "id": "opportunites",
+            "kind": "table",
+            "columns": [
+              {
+                "key": "opportunits",
+                "label": "Opportunités",
+                "type": "longtext"
+              },
+              {
+                "key": "description",
+                "label": "Description",
+                "type": "longtext"
+              },
+              {
+                "key": "evaluation",
+                "label": "Evaluation",
+                "type": "longtext"
+              },
+              {
+                "key": "avantages",
+                "label": "Avantages",
+                "type": "longtext"
+              },
+              {
+                "key": "planDAction",
+                "label": "Plan d’action",
+                "type": "longtext"
+              },
+              {
+                "key": "responsable",
+                "label": "Responsable",
+                "type": "longtext"
+              },
+              {
+                "key": "chance",
+                "label": "Échéance",
+                "type": "flexDate"
+              },
+              {
+                "key": "exploitation",
+                "label": "Exploitation",
+                "type": "longtext"
+              },
+              {
+                "key": "tauxDEfficacit",
+                "label": "Taux d'efficacité",
+                "type": "longtext"
+              }
+            ],
+            "initialRows": 1
+          }
+        ]
+      }
+    ]
+  }
+}

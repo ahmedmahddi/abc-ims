@@ -1,0 +1,418 @@
+{
+  "code": "ID-QSE-012",
+  "title": "Registre de traitement des non-conformités",
+  "version": "00",
+  "documentDate": "21/05/25",
+  "folder": "Application 2025/10-Traitement des NC",
+  "definition": {
+    "schemaVersion": 1,
+    "kind": "register",
+    "languages": [
+      "fr"
+    ],
+    "page": {
+      "orientation": "landscape",
+      "dir": "ltr"
+    },
+    "cartouche": {
+      "title": "REGISTRE DE TRAITEMENT DES NON CONFORMITES"
+    },
+    "notes": [
+      "Source EBA-032 (5 onglets). Les colonnes Date / Date de clôture acceptent date ou texte ('Septembre 2025', 'Fin 2025').",
+      "N° saisi à la main, pas de renumérotation automatique (comme la source).",
+      "La mise en forme 'date de cette semaine' sur G10/J10/J11 n'est pas reproduite (accidentelle)."
+    ],
+    "tabs": [
+      {
+        "id": "audit",
+        "name": "NC Audit interne",
+        "blocks": [
+          {
+            "id": "reg_audit",
+            "kind": "table",
+            "columns": [
+              {
+                "key": "num",
+                "label": "N°",
+                "type": "number",
+                "width": "3rem"
+              },
+              {
+                "key": "designation",
+                "label": "Désignation NC",
+                "type": "longtext",
+                "width": "18rem"
+              },
+              {
+                "key": "date",
+                "label": "Date",
+                "type": "flexDate",
+                "placeholder": "date ou texte"
+              },
+              {
+                "key": "origine",
+                "label": "Origine de la NC",
+                "type": "text"
+              },
+              {
+                "key": "correction",
+                "label": "Action de correction",
+                "type": "longtext",
+                "width": "14rem"
+              },
+              {
+                "key": "respCorrection",
+                "label": "Responsable",
+                "type": "text"
+              },
+              {
+                "key": "clotureCorrection",
+                "label": "Date de clôture",
+                "type": "flexDate",
+                "placeholder": "date ou texte"
+              },
+              {
+                "key": "corrective",
+                "label": "Action corrective",
+                "type": "longtext",
+                "width": "14rem"
+              },
+              {
+                "key": "respCorrective",
+                "label": "Responsable",
+                "type": "text"
+              },
+              {
+                "key": "clotureCorrective",
+                "label": "Date de clôture",
+                "type": "flexDate",
+                "placeholder": "date ou texte"
+              },
+              {
+                "key": "efficacite",
+                "label": "Efficacité",
+                "type": "text"
+              },
+              {
+                "key": "observation",
+                "label": "Observation",
+                "type": "longtext"
+              }
+            ],
+            "initialRows": 1
+          }
+        ]
+      },
+      {
+        "id": "indicateurs",
+        "name": "NC Indicateurs non atteints",
+        "blocks": [
+          {
+            "id": "reg_indicateurs",
+            "kind": "table",
+            "columns": [
+              {
+                "key": "num",
+                "label": "N°",
+                "type": "number",
+                "width": "3rem"
+              },
+              {
+                "key": "designation",
+                "label": "Désignation NC",
+                "type": "longtext",
+                "width": "18rem"
+              },
+              {
+                "key": "date",
+                "label": "Date",
+                "type": "flexDate",
+                "placeholder": "date ou texte"
+              },
+              {
+                "key": "origine",
+                "label": "Origine de la NC",
+                "type": "text"
+              },
+              {
+                "key": "correction",
+                "label": "Action de correction",
+                "type": "longtext",
+                "width": "14rem"
+              },
+              {
+                "key": "respCorrection",
+                "label": "Responsable",
+                "type": "text"
+              },
+              {
+                "key": "clotureCorrection",
+                "label": "Date de clôture",
+                "type": "flexDate",
+                "placeholder": "date ou texte"
+              },
+              {
+                "key": "corrective",
+                "label": "Action corrective",
+                "type": "longtext",
+                "width": "14rem"
+              },
+              {
+                "key": "respCorrective",
+                "label": "Responsable",
+                "type": "text"
+              },
+              {
+                "key": "clotureCorrective",
+                "label": "Date de clôture",
+                "type": "flexDate",
+                "placeholder": "date ou texte"
+              },
+              {
+                "key": "efficacite",
+                "label": "Efficacité",
+                "type": "text"
+              },
+              {
+                "key": "observation",
+                "label": "Observation",
+                "type": "longtext"
+              }
+            ],
+            "initialRows": 1
+          }
+        ]
+      },
+      {
+        "id": "produit",
+        "name": "NC PRODUIT-SERVICE-RECLAMATION",
+        "blocks": [
+          {
+            "id": "reg_produit",
+            "kind": "table",
+            "columns": [
+              {
+                "key": "num",
+                "label": "N°",
+                "type": "number",
+                "width": "3rem"
+              },
+              {
+                "key": "designation",
+                "label": "Désignation NC",
+                "type": "longtext",
+                "width": "18rem"
+              },
+              {
+                "key": "date",
+                "label": "Date",
+                "type": "flexDate",
+                "placeholder": "date ou texte"
+              },
+              {
+                "key": "action",
+                "label": "Action de correction / Action corrective",
+                "type": "longtext",
+                "width": "18rem"
+              },
+              {
+                "key": "resp",
+                "label": "Resp",
+                "type": "text"
+              },
+              {
+                "key": "cloture",
+                "label": "Date de clôture",
+                "type": "flexDate",
+                "placeholder": "date ou texte"
+              },
+              {
+                "key": "efficacite",
+                "label": "Efficacité",
+                "type": "text"
+              },
+              {
+                "key": "observation",
+                "label": "Observation",
+                "type": "longtext"
+              }
+            ],
+            "initialRows": 1
+          }
+        ]
+      },
+      {
+        "id": "urgence",
+        "name": "NC SITUATION D'URGENCE-ACCIDENT",
+        "blocks": [
+          {
+            "id": "reg_urgence",
+            "kind": "table",
+            "columns": [
+              {
+                "key": "num",
+                "label": "N°",
+                "type": "number",
+                "width": "3rem"
+              },
+              {
+                "key": "designation",
+                "label": "Désignation NC",
+                "type": "longtext",
+                "width": "18rem"
+              },
+              {
+                "key": "date",
+                "label": "Date",
+                "type": "flexDate",
+                "placeholder": "date ou texte"
+              },
+              {
+                "key": "origine",
+                "label": "Origine de la NC",
+                "type": "text"
+              },
+              {
+                "key": "correction",
+                "label": "Action de correction",
+                "type": "longtext",
+                "width": "14rem"
+              },
+              {
+                "key": "respCorrection",
+                "label": "Responsable",
+                "type": "text"
+              },
+              {
+                "key": "clotureCorrection",
+                "label": "Date de clôture",
+                "type": "flexDate",
+                "placeholder": "date ou texte"
+              },
+              {
+                "key": "corrective",
+                "label": "Action corrective",
+                "type": "longtext",
+                "width": "14rem"
+              },
+              {
+                "key": "respCorrective",
+                "label": "Responsable",
+                "type": "text"
+              },
+              {
+                "key": "clotureCorrective",
+                "label": "Date de clôture",
+                "type": "flexDate",
+                "placeholder": "date ou texte"
+              },
+              {
+                "key": "dateEvalEfficacite",
+                "label": "Date évaluation efficacité",
+                "type": "flexDate",
+                "placeholder": "date ou texte"
+              },
+              {
+                "key": "efficacite",
+                "label": "Efficacité",
+                "type": "text"
+              },
+              {
+                "key": "observation",
+                "label": "Observation",
+                "type": "longtext"
+              }
+            ],
+            "initialRows": 1
+          }
+        ]
+      },
+      {
+        "id": "veille",
+        "name": "NC Veille",
+        "blocks": [
+          {
+            "id": "reg_veille",
+            "kind": "table",
+            "columns": [
+              {
+                "key": "num",
+                "label": "N°",
+                "type": "number",
+                "width": "3rem"
+              },
+              {
+                "key": "designation",
+                "label": "Désignation NC",
+                "type": "longtext",
+                "width": "18rem"
+              },
+              {
+                "key": "date",
+                "label": "Date",
+                "type": "flexDate",
+                "placeholder": "date ou texte"
+              },
+              {
+                "key": "origine",
+                "label": "Origine de la NC",
+                "type": "text"
+              },
+              {
+                "key": "correction",
+                "label": "Action de correction",
+                "type": "longtext",
+                "width": "14rem"
+              },
+              {
+                "key": "respCorrection",
+                "label": "Responsable",
+                "type": "text"
+              },
+              {
+                "key": "clotureCorrection",
+                "label": "Date de clôture",
+                "type": "flexDate",
+                "placeholder": "date ou texte"
+              },
+              {
+                "key": "corrective",
+                "label": "Action corrective",
+                "type": "longtext",
+                "width": "14rem"
+              },
+              {
+                "key": "respCorrective",
+                "label": "Responsable",
+                "type": "text"
+              },
+              {
+                "key": "clotureCorrective",
+                "label": "Date de clôture",
+                "type": "flexDate",
+                "placeholder": "date ou texte"
+              },
+              {
+                "key": "dateEvalEfficacite",
+                "label": "Date évaluation efficacité",
+                "type": "flexDate",
+                "placeholder": "date ou texte"
+              },
+              {
+                "key": "efficacite",
+                "label": "Efficacité",
+                "type": "text"
+              },
+              {
+                "key": "observation",
+                "label": "Observation",
+                "type": "longtext"
+              }
+            ],
+            "initialRows": 1
+          }
+        ]
+      }
+    ]
+  }
+}

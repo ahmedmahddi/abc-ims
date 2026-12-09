@@ -1,0 +1,129 @@
+{
+  "code": "ID-GSM-002",
+  "title": "Demande d'intervention – مطلب تصليح",
+  "version": "00",
+  "documentDate": "12/05/2025",
+  "folder": "Processus gestion des ressources matérielles",
+  "definition": {
+    "schemaVersion": 1,
+    "kind": "form",
+    "languages": [
+      "ar"
+    ],
+    "page": {
+      "orientation": "portrait",
+      "dir": "rtl"
+    },
+    "cartouche": {
+      "title": {
+        "ar": "مطلب تصليح",
+        "fr": "DEMANDE D'INTERVENTION"
+      }
+    },
+    "notes": [
+      "Source EBA-348. Corps entièrement en arabe, de droite à gauche.",
+      "Question ouverte : les types de panne sont-ils exclusifs ? Par défaut : plusieurs choix.",
+      "Pas de numéro de demande dans la source : ne pas en inventer."
+    ],
+    "tabs": [
+      {
+        "id": "demande",
+        "name": {
+          "ar": "مطلب تصليح"
+        },
+        "blocks": [
+          {
+            "id": "demande",
+            "kind": "fields",
+            "columns": 1,
+            "fields": [
+              {
+                "key": "date",
+                "label": "التاريخ",
+                "type": "date"
+              },
+              {
+                "key": "demandeur",
+                "label": "مقدم الطلب",
+                "type": "text"
+              },
+              {
+                "key": "vehicule",
+                "label": "نوع العربة",
+                "type": "text"
+              },
+              {
+                "key": "panne",
+                "label": "طبيعة العطب",
+                "type": "multiChoice",
+                "inline": true,
+                "options": [
+                  {
+                    "value": "fuite_huile",
+                    "label": "تسريب زيت"
+                  },
+                  {
+                    "value": "temperature",
+                    "label": "حرارة"
+                  },
+                  {
+                    "value": "bruit_moteur",
+                    "label": "صوت غريب في المحرك"
+                  },
+                  {
+                    "value": "feux",
+                    "label": "أضواء"
+                  },
+                  {
+                    "value": "freins",
+                    "label": "فرامل"
+                  }
+                ]
+              },
+              {
+                "key": "autre",
+                "label": "آخر",
+                "type": "longtext",
+                "lines": 2
+              }
+            ]
+          },
+          {
+            "id": "reception",
+            "kind": "fields",
+            "columns": 2,
+            "fields": [
+              {
+                "key": "dateReception",
+                "label": "تاريخ الاستلام",
+                "type": "date"
+              },
+              {
+                "key": "approbation",
+                "label": "الموافقة على التصليح",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "id": "signatures",
+            "kind": "fields",
+            "columns": 2,
+            "fields": [
+              {
+                "key": "sigMecanicien",
+                "label": "إمضاء الميكانيكي",
+                "type": "signature"
+              },
+              {
+                "key": "sigDemandeur",
+                "label": "إمضاء مقدم الطلب",
+                "type": "signature"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

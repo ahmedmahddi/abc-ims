@@ -1,0 +1,288 @@
+{
+  "code": "PCS-GSM",
+  "title": "Processus gestion des ressources matérielles",
+  "version": "01",
+  "documentDate": "14/10/2025",
+  "folder": "Processus gestion des ressources matérielles",
+  "definition": {
+    "schemaVersion": 1,
+    "kind": "procedure",
+    "languages": [
+      "fr"
+    ],
+    "page": {
+      "orientation": "portrait",
+      "dir": "ltr"
+    },
+    "cartouche": {
+      "title": "Processus gestion des ressources matérielles"
+    },
+    "notes": [
+      "Source EBA-359 (v01). Mise en page commune à toutes les fiches processus (PCS-*) du consultant.",
+      "Étapes numérotées 1, 2, 3, 5, 6, 7 dans la source (pas d'étape 4) : reproduit tel quel.",
+      "LIS-QSE-001 liste ce code comme 'GSM-MRS' (incohérence signalée)."
+    ],
+    "tabs": [
+      {
+        "id": "fiche",
+        "name": "Fiche processus",
+        "blocks": [
+          {
+            "id": "diffusion",
+            "kind": "table",
+            "title": "POINT DE DIFFUSION",
+            "initialRows": 1,
+            "columns": [
+              {
+                "key": "num",
+                "label": "N° point de diffusion",
+                "type": "text"
+              },
+              {
+                "key": "lieu",
+                "label": "Lieu",
+                "type": "text"
+              },
+              {
+                "key": "fonctions",
+                "label": "Fonctions concernées",
+                "type": "text"
+              },
+              {
+                "key": "ai",
+                "label": "A/I",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "A",
+                    "label": "A"
+                  },
+                  {
+                    "value": "I",
+                    "label": "I"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "diffusion_legende",
+            "kind": "static",
+            "tone": "legend",
+            "text": "A : Pour application.\nI : Pour information."
+          },
+          {
+            "id": "revisions",
+            "kind": "table",
+            "title": "Historique des révisions",
+            "initialRows": 1,
+            "columns": [
+              {
+                "key": "revision",
+                "label": "Révision",
+                "type": "text",
+                "width": "5rem"
+              },
+              {
+                "key": "date",
+                "label": "Date",
+                "type": "flexDate",
+                "width": "8rem"
+              },
+              {
+                "key": "objet",
+                "label": "Objet de la modification",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "id": "validation",
+            "kind": "matrix",
+            "title": "Validation",
+            "rows": [
+              {
+                "id": "nom",
+                "label": "Nom et prénom"
+              },
+              {
+                "id": "fonction",
+                "label": "Fonction"
+              },
+              {
+                "id": "signature",
+                "label": "Signature",
+                "type": "signature"
+              }
+            ],
+            "columns": [
+              {
+                "id": "redacteur",
+                "label": "Rédacteur"
+              },
+              {
+                "id": "verificateur",
+                "label": "Vérificateur"
+              },
+              {
+                "id": "approbateur",
+                "label": "Approbateur"
+              }
+            ]
+          },
+          {
+            "id": "s1",
+            "kind": "richtext",
+            "label": "1.  Finalité du processus :"
+          },
+          {
+            "id": "s2",
+            "kind": "richtext",
+            "label": "2.  Domaine d’application :"
+          },
+          {
+            "id": "s3",
+            "kind": "richtext",
+            "label": "3. Pilote(s) du processus :"
+          },
+          {
+            "id": "s4",
+            "kind": "richtext",
+            "label": "4. Ressources nécessaire au bon fonctionnement du processus :"
+          },
+          {
+            "id": "s5",
+            "kind": "table",
+            "title": "5. Objectifs et indicateurs :",
+            "initialRows": 1,
+            "columns": [
+              {
+                "key": "objectif",
+                "label": "Objectifs",
+                "type": "longtext",
+                "mergeDown": true
+              },
+              {
+                "key": "indicateur",
+                "label": "Indicateur",
+                "type": "longtext"
+              },
+              {
+                "key": "mesure",
+                "label": "Mesure de la performance",
+                "type": "longtext"
+              },
+              {
+                "key": "cible",
+                "label": "Cible /Fréquence",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "id": "s6",
+            "kind": "table",
+            "title": "6. Fournisseurs et clients du processus :",
+            "initialRows": 1,
+            "columns": [
+              {
+                "key": "fournisseurs",
+                "label": "Fournisseurs du processus",
+                "type": "longtext"
+              },
+              {
+                "key": "clients",
+                "label": "Clients du processus",
+                "type": "longtext"
+              },
+              {
+                "key": "exigences",
+                "label": "Exigences",
+                "type": "longtext"
+              }
+            ]
+          },
+          {
+            "id": "s7",
+            "kind": "table",
+            "title": "7. Début et fin du processus :",
+            "initialRows": 1,
+            "columns": [
+              {
+                "key": "debut",
+                "label": "Début du processus",
+                "type": "longtext"
+              },
+              {
+                "key": "fin",
+                "label": "Fin du processus",
+                "type": "longtext"
+              }
+            ]
+          },
+          {
+            "id": "s8",
+            "kind": "richtext",
+            "label": "8. Mode de suivi de l’efficacité du processus et de son amélioration :"
+          }
+        ]
+      },
+      {
+        "id": "deroulement",
+        "name": "9. Déroulement",
+        "orientation": "landscape",
+        "blocks": [
+          {
+            "id": "flow",
+            "kind": "table",
+            "initialRows": 1,
+            "columns": [
+              {
+                "key": "etape",
+                "label": "Étape N°",
+                "type": "text",
+                "width": "3.5rem"
+              },
+              {
+                "key": "entrees",
+                "label": "Données d'entrée",
+                "type": "longtext"
+              },
+              {
+                "key": "activites",
+                "label": "Activités du processus",
+                "type": "longtext"
+              },
+              {
+                "key": "responsable",
+                "label": "Responsable",
+                "type": "longtext"
+              },
+              {
+                "key": "interactions",
+                "label": "Interactions",
+                "type": "longtext"
+              },
+              {
+                "key": "sorties",
+                "label": "Données de sortie",
+                "type": "longtext"
+              },
+              {
+                "key": "description",
+                "label": "Description",
+                "type": "longtext",
+                "width": "18rem"
+              },
+              {
+                "key": "documents",
+                "label": "Documents associés",
+                "type": "longtext"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

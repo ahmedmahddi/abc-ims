@@ -1,0 +1,197 @@
+{
+  "template": "PCS-GSM",
+  "title": "PCS-GSM Processus gestion des ressources matérielles (v01)",
+  "documentDate": "14/10/2025",
+  "data": {
+    "diffusion": {
+      "rows": [
+        {
+          "id": "r1",
+          "cells": {
+            "num": "01",
+            "lieu": "Tous les processus",
+            "fonctions": "Tous les pilotes",
+            "ai": "A"
+          }
+        }
+      ]
+    },
+    "revisions": {
+      "rows": [
+        {
+          "id": "r2",
+          "cells": {
+            "revision": "00",
+            "date": "12/05/2025",
+            "objet": "Création"
+          }
+        },
+        {
+          "id": "r3",
+          "cells": {
+            "revision": "01",
+            "date": "14/10/2025",
+            "objet": "Mise à jour déroulement"
+          }
+        }
+      ]
+    },
+    "validation": {
+      "columns": [],
+      "cells": {
+        "fonction": {
+          "redacteur": {
+            "value": "Responsable gestion des matérielles"
+          },
+          "verificateur": {
+            "value": "R QSE"
+          },
+          "approbateur": {
+            "value": "Gérant"
+          }
+        }
+      }
+    },
+    "s1": "L’objet de ce processus est de décrire les modalités de gestion des engins et des pièces de rechanges afin de garantir la disponibilité et la conformité des moyens matériels en terme de qualité, de sécurité et de l’environnement",
+    "s2": "Ce processus s’applique aux engins et aux pièces de rechange de l’entreprise EBA.",
+    "s3": "R Gestion des matériels",
+    "s4": "Ressources humaines : R Gestion des matériels, Sous- traitants.\nRessources matérielles :Budget, magasin de pièces de rechange, outillages",
+    "s5": {
+      "rows": [
+        {
+          "id": "r4",
+          "cells": {
+            "objectif": "Maintien du performance du parc roulant",
+            "indicateur": "Taux du respect du planning de maintenance préventive des engins",
+            "mesure": "(Actions réalisées/ Actions planifiées)*100",
+            "cible": "80 %   Trimestriel"
+          }
+        },
+        {
+          "id": "r5",
+          "cells": {
+            "objectif": null,
+            "indicateur": "Nombre de panne des engins qui dépasse 3 jours",
+            "mesure": "Nombre de panne des engins qui dépasse 3 jours",
+            "cible": "2 / Mensuel"
+          }
+        },
+        {
+          "id": "r6",
+          "cells": {
+            "objectif": "Maitriser la consommation du carburant",
+            "indicateur": "Taux d'évolution de la consommation des carburants",
+            "mesure": "% de (litrage/kilométrage) du mois (n) - % de (litrage/kilométrage) du mois (n-1)",
+            "cible": "<= 2% / Mensuel"
+          }
+        }
+      ]
+    },
+    "s6": {
+      "rows": [
+        {
+          "id": "r7",
+          "cells": {
+            "fournisseurs": "Processus QSE\nProcessus réalisation\nProcessus Achat",
+            "clients": "Processus réalisation.",
+            "exigences": "Ch. 7.1.3 ISO 9001 :2015\nCh 8 (ISO 14001 / ISO 45001)"
+          }
+        }
+      ]
+    },
+    "s7": {
+      "rows": [
+        {
+          "id": "r8",
+          "cells": {
+            "debut": "Demande d’intervention\nPlanning de maintenance préventive\nAchat d’un nouvel engin",
+            "fin": "Panne réparée\nEngin entretenue et fonctionnelle\nRisque / Aspect / Danger de l’activité de maintenance maitrisé"
+          }
+        }
+      ]
+    },
+    "s8": "■ Évaluation des résultats des indicateurs                    ■ Audit qualité sécurité environnement interne\n■ Revue des processus                                               ■ Mesure niveau satisfaction client\n■ Taux de conformité aux exigences applicables",
+    "flow": {
+      "rows": [
+        {
+          "id": "r9",
+          "cells": {
+            "etape": "1",
+            "entrees": "Planification de la maintenance préventive",
+            "activites": "Planification de la maintenance préventive",
+            "responsable": "R Gestion des matériels",
+            "interactions": "Conducteurs engins",
+            "sorties": "Maintenance préventive Planifiée",
+            "description": "Le R Gestion des matériels planifie la réalisation des entretiens préventifs des engins selon un planning établi.",
+            "documents": "ID-GSM-001\nPlanification de la maintenance préventive"
+          }
+        },
+        {
+          "id": "r10",
+          "cells": {
+            "etape": "2",
+            "entrees": "Maintenance préventive planifiée",
+            "activites": "Intervention entretien préventif des machines",
+            "responsable": "R Gestion des matériels",
+            "interactions": "Conducteurs engins",
+            "sorties": "Maintenance préventive réalisée",
+            "description": "Le R Gestion des matériels assurent avec les conducteurs engins la réalisation des entretiens préventifs dans le temps.\nLes intervenants suivent les exigences en terme de sécurité et environnement lors des interventions de maintenance préventive.",
+            "documents": "ID-GSM-001\nPlanification de la maintenance préventive"
+          }
+        },
+        {
+          "id": "r11",
+          "cells": {
+            "etape": "3",
+            "entrees": "Pannes engins\nDemande d’intervention",
+            "activites": "Gestion des entretiens curatifs",
+            "responsable": "R Gestion des matériels",
+            "interactions": "Conducteurs engins\n\nSous-traitants",
+            "sorties": "Engin réparé",
+            "description": "Le R Gestion des matériels reçoit les besoins d’intervention en cas de panne engin.\nLes demandeurs doivent garder une traçabilité de leurs besoins soit sur information documentée soit sur message WhatsApp. En cas de non disponibilité des moyens humains ou matériels, il fait recours à la sous-traitance.\nLa traçabilité des interventions réalisées et leurs efficacités sont mentionnées dans la fiche d’intervention",
+            "documents": "ID-GSM-002\nBesoin d’intervention"
+          }
+        },
+        {
+          "id": "r12",
+          "cells": {
+            "etape": "5",
+            "entrees": "Panne réparée\nEngin en repos",
+            "activites": "Vérification de la conformité des engins",
+            "responsable": "Conducteur engin",
+            "interactions": "R Gestion des matériels",
+            "sorties": "Engin adéquat",
+            "description": "Avant chaque commencement des travaux dans un nouveau chantier ou suite à une reprise de travail, chaque engin doit être inspecté pour évaluer son niveau de conformité.",
+            "documents": "ID-GSM-005\nCheck liste de vérification engin"
+          }
+        },
+        {
+          "id": "r13",
+          "cells": {
+            "etape": "6",
+            "entrees": "Besoin en carburant",
+            "activites": "Suivi du carburant",
+            "responsable": "R suivi matériel",
+            "interactions": "R gestion des matériels",
+            "sorties": "Etat de consommation à jour",
+            "description": "Les pompistes assurent le suivi des besoins en carburant des chauffeurs, en enregistrant les quantités entrantes après chaque chargement ainsi que les quantités sortantes selon les demandes. Le responsable de la gestion des matériels met à jour mensuellement l’état de consommation de carburant par engin et véhicule, afin de contrôler l’usage des ressources, d’optimiser la consommation et de prévenir toute anomalie.",
+            "documents": "ID-GSM-007\nRegistre de suivi des carburant\n\nID-GSM-008\nSuivi consommation carburant"
+          }
+        },
+        {
+          "id": "r14",
+          "cells": {
+            "etape": "7",
+            "entrees": "Infrastructure\nExigences légales et réglementaires",
+            "activites": "Suivi des contrôles réglementaires et infrastructures",
+            "responsable": "R Gestion des matériels",
+            "interactions": "Direction\n\nBureau de contrôle",
+            "sorties": "Contrôle réglementaire effectué\n\nRéserves traitées",
+            "description": "Le R Gestion des matériels procède aux contrôles réglementaires nécessaires dans le parc (électrique, appareil de levage et incendie)\nCes vérifications sont réalisées par un bureau de contrôle accrédité.\nLe R Gestion des matériels assure le suivi des réserves de contrôle.",
+            "documents": "Rapport de contrôle\n(Document externe)\n\nID-GSM-006\nRegistre de suivi des réserves de contrôle réglementaire"
+          }
+        }
+      ]
+    }
+  }
+}
