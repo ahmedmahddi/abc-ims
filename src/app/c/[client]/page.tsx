@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { db } from "@/db/client";
-import { getClientBySlug, listFolders, searchLibrary } from "@/db/repo";
+import { listFolders, searchLibrary } from "@/db/repo";
+import { requireClient } from "@/lib/session";
+import { UserMenu } from "@/components/UserMenu";
 import { newDocumentAction } from "@/app/actions";
 
 export const dynamic = "force-dynamic";
@@ -13,8 +14,7 @@ const KIND_LABEL: Record<string, string> = {
 export default async function Library(props: { params: Promise<{ client: string }>; searchParams: Promise<{ q?: string; folder?: string }> }) {
   const { client: slug } = await props.params;
   const { q = "", folder } = await props.searchParams;
-  const client = getClientBySlug(db(), slug);
-  if (!client) notFound();
+  const { user, client } = await requireClient(slug);
 
   const folders = listFolders(db(), client.id);
   const children = (pid: string | null) => folders.filter((f) => f.parentId === pid);
@@ -48,6 +48,7 @@ export default async function Library(props: { params: Promise<{ client: string 
           {folder && <input type="hidden" name="folder" value={folder} />}
           <input className="input" name="q" defaultValue={q} placeholder="Rechercher par code ou titre…" aria-label="Rechercher" />
         </form>
+        <UserMenu user={user} />
       </header>
       <div className="library">
         <aside className="sidebar">

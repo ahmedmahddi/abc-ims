@@ -179,3 +179,14 @@ table.print-frame > thead > tr > td, table.print-frame > tbody > tr > td { paddi
   .sheet-landscape table.doc-table { font-size: 6.5pt; }
   .page, .preview { border: 0; padding: 0; }
 }
+
+/* ---------- sign-in */
+.login { min-height: 100vh; display: grid; place-items: center; }
+.login-box { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 2rem; width: min(24rem, 92vw); }
+.login-box h1 { margin-top: 0; }
+.login-form { display: grid; gap: 0.9rem; }
+.login-form label { display: grid; gap: 0.3rem; font-size: 0.9rem; }
+.user-menu { margin-left: auto; display: flex; align-items: center; gap: 0.8rem; font-size: 0.9rem; }
+.search + .user-menu { margin-left: 0.8rem; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.6rem; align-items: end; background: #fff; border: 1px solid var(--line); padding: 0.8rem; border-radius: 6px; }
+.form-grid label { display: grid; gap: 0.25rem; font-size: 0.85rem; }

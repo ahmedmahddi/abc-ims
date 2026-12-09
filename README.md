@@ -25,12 +25,23 @@ No external service is used. Nothing is deployed.
 ```bash
 npm install
 npm run db:seed        # creates data/app.db with the EBA and MTS templates
-npm run dev            # http://localhost:3000
-npm test               # 38 tests
+npm run user -- add --email you@firm.com --name "Your Name" --role consultant   # asks for a password
+npm run dev            # http://localhost:3000, sign in with that account
+npm test               # unit, data and access-rule tests
 npm run build          # production build check
 ```
 
 `DATABASE_FILE=/path/to/file.db` picks another database file.
+
+## Accounts and access
+
+- **Consultant**: sees every client, opens the user list (`/admin/users`) and creates accounts. Template authoring is reserved to this role.
+- **Client**: sees only their own client's space; can create, fill, save, duplicate and print documents.
+- Another client's pages and documents answer "not found", so their existence is not revealed.
+- Passwords are hashed with scrypt (10 characters minimum). Sessions last 14 days; only a hash of the session token is stored. Changing a password or disabling an account signs it out everywhere.
+- Every save records the name of the person who saved.
+- Accounts from the command line: `npm run user -- add ...` and `npm run user -- password --email ...` (the password is asked, or read from `IMS_PASSWORD`, never passed as an argument).
+- Cookies are `Secure` in production. To try a production build over plain HTTP on a local network, set `INSECURE_COOKIES=1`.
 
 ## How it is built
 
@@ -109,10 +120,9 @@ by its short code.
 
 ## Not done yet (next steps, in order)
 
-1. Sign-in and user accounts (saves are recorded as "local" today).
-2. Reference files: upload / view / download PDFs and images (legal texts, BV documents).
-3. A template editing screen for the consultant (today: edit the JSON, then create a new version).
-4. More templates from the mapping (`mapping.md`), then import of existing records.
-5. Move to hosted Postgres when the app goes online (needs your go-ahead before creating anything).
+1. Reference files: upload / view / download PDFs and images (legal texts, BV documents).
+2. A template editing screen for the consultant (today: edit the JSON, then create a new version).
+3. More templates from the mapping (`mapping.md`), then import of existing records.
+4. Move to hosted Postgres when the app goes online (needs your go-ahead before creating anything).
 
 Known limit: very wide matrices (MMQ zone tabs, 35 columns) print legibly but small on A4 landscape.

@@ -216,7 +216,7 @@ export function saveDocument(
 }
 
 /** Duplicate keeps the original's template version; registers may start with cleared rows. */
-export function duplicateDocument(db: DB, documentId: string, opts: { clearRows?: boolean; title?: string } = {}) {
+export function duplicateDocument(db: DB, documentId: string, opts: { clearRows?: boolean; title?: string; savedBy?: string } = {}) {
   const src = getDocument(db, documentId);
   if (!src) throw new Error("Document not found");
   return createDocument(db, {
@@ -225,6 +225,7 @@ export function duplicateDocument(db: DB, documentId: string, opts: { clearRows?
     title: opts.title ?? `${src.title} (copie)`,
     documentDate: null,
     data: duplicateData(src.template.definition, src.data, { clearRows: opts.clearRows }),
+    savedBy: opts.savedBy,
   });
 }
 

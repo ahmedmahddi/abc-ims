@@ -61,3 +61,27 @@ export const documentRevisions = sqliteTable("document_revisions", {
   savedBy: text("saved_by").notNull(),
   note: text("note"),
 }, (t) => [index("revisions_document").on(t.documentId)]);
+
+/**
+ * People who sign in. "consultant" = the firm's staff (all clients, can edit
+ * templates). "client" = a client's staff (only their own client's space,
+ * fill and save documents, no template editing).
+ */
+export const users = sqliteTable("users", {
+  id: text("id").primaryKey(),
+  email: text("email").notNull(),
+  name: text("name").notNull(),
+  passwordHash: text("password_hash").notNull(),
+  role: text("role", { enum: ["consultant", "client"] }).notNull(),
+  clientId: text("client_id").references(() => clients.id),
+  createdAt: text("created_at").notNull(),
+  disabled: integer("disabled", { mode: "boolean" }).notNull().default(false),
+}, (t) => [uniqueIndex("users_email").on(t.email)]);
+
+/** Server-side sessions. The id stored here is the SHA-256 of the cookie token. */
+export const sessions = sqliteTable("sessions", {
+  id: text("id").primaryKey(),
+  userId: text("user_id").notNull().references(() => users.id),
+  createdAt: text("created_at").notNull(),
+  expiresAt: text("expires_at").notNull(),
+}, (t) => [index("sessions_user").on(t.userId)]);
