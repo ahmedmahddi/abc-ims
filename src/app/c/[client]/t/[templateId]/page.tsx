@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/db/client";
-import { getClientBySlug, getTemplate, listDocumentsForTemplateFamily, templateHistory } from "@/db/repo";
+import { getTemplate, listDocumentsForTemplateFamily, templateHistory } from "@/db/repo";
+import { requireClient } from "@/lib/session";
+import { UserMenu } from "@/components/UserMenu";
 import { newDocumentAction } from "@/app/actions";
 import { emptyInstance } from "@/core/instance";
 import { PrintView } from "@/components/PrintView";
@@ -10,9 +12,9 @@ export const dynamic = "force-dynamic";
 
 export default async function TemplatePage(props: { params: Promise<{ client: string; templateId: string }> }) {
   const { client: slug, templateId } = await props.params;
-  const client = getClientBySlug(db(), slug);
+  const { user, client } = await requireClient(slug);
   const t = getTemplate(db(), templateId);
-  if (!client || !t || t.clientId !== client.id) notFound();
+  if (!t || t.clientId !== client.id) notFound();
   const docs = listDocumentsForTemplateFamily(db(), t.familyId);
   const history = templateHistory(db(), t.familyId);
   const meta = { clientName: client.name, code: t.code, version: t.version, templateDate: t.documentDate };
@@ -22,6 +24,7 @@ export default async function TemplatePage(props: { params: Promise<{ client: st
       <header className="topbar">
         <Link href="/" className="brand">Documents QSE</Link>
         <span className="crumb">/ <Link href={`/c/${slug}`}>{client.name}</Link> / {t.code}</span>
+        <UserMenu user={user} />
       </header>
       <div className="content">
         <h1>{t.code} — {t.title}</h1>

@@ -6,6 +6,8 @@ import { clients } from "@/db/tables";
 import { eq } from "drizzle-orm";
 import { duplicateDocumentAction } from "@/app/actions";
 import { DocumentEditor } from "@/components/DocumentEditor";
+import { requireClientId } from "@/lib/session";
+import { UserMenu } from "@/components/UserMenu";
 
 export const dynamic = "force-dynamic";
 
@@ -13,6 +15,7 @@ export default async function DocumentPage(props: { params: Promise<{ id: string
   const { id } = await props.params;
   const doc = getDocument(db(), id);
   if (!doc) notFound();
+  const user = await requireClientId(doc.clientId);
   const client = db().select().from(clients).where(eq(clients.id, doc.clientId)).get()!;
   const t = doc.template;
   const revisions = listRevisions(db(), id);
@@ -26,6 +29,7 @@ export default async function DocumentPage(props: { params: Promise<{ id: string
           / <Link href={`/c/${client.slug}`}>{client.name}</Link> / <Link href={`/c/${client.slug}/t/${t.id}`}>{t.code} v{t.version}</Link>
           {t.status === "superseded" && <span className="badge badge-warn">modèle remplacé</span>}
         </span>
+        <UserMenu user={user} />
       </header>
       <div className="content">
         <DocumentEditor
