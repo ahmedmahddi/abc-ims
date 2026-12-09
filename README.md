@@ -31,7 +31,7 @@ npm test               # unit, data and access-rule tests
 npm run build          # production build check
 ```
 
-`DATABASE_FILE=/path/to/file.db` picks another database file.
+`DATABASE_FILE=/path/to/file.db` picks another database file. `FILES_DIR=/path` picks where uploaded reference files are kept (default `data/files`).
 
 ## Accounts and access
 
@@ -42,6 +42,15 @@ npm run build          # production build check
 - Every save records the name of the person who saved.
 - Accounts from the command line: `npm run user -- add ...` and `npm run user -- password --email ...` (the password is asked, or read from `IMS_PASSWORD`, never passed as an argument).
 - Cookies are `Secure` in production. To try a production build over plain HTTP on a local network, set `INSECURE_COOKIES=1`.
+
+## Reference files
+
+Each client space has a "Fichiers de référence" list (legal texts, certificates, audit reports, photos), filed in the current folder and found by the same search box.
+
+- Accepted: PDF, PNG, JPG, GIF, WebP, Word, Excel, PowerPoint, ZIP; 25 MB max. The content must match the extension, so a renamed program is refused.
+- PDFs and images open in the browser; other types download. Every view and download checks that the person may see that client.
+- Files are stored outside the web folder, under `FILES_DIR/<client id>/<file id>`, with a SHA-256 of the content. Back this folder up with the database.
+- Consultants can delete a file; client accounts can add and view.
 
 ## How it is built
 
@@ -120,9 +129,8 @@ by its short code.
 
 ## Not done yet (next steps, in order)
 
-1. Reference files: upload / view / download PDFs and images (legal texts, BV documents).
-2. A template editing screen for the consultant (today: edit the JSON, then create a new version).
-3. More templates from the mapping (`mapping.md`), then import of existing records.
-4. Move to hosted Postgres when the app goes online (needs your go-ahead before creating anything).
+1. A template editing screen for the consultant (today: edit the JSON, then create a new version).
+2. More templates from the mapping (`mapping.md`), then import of existing records.
+3. Move to hosted Postgres when the app goes online (needs your go-ahead before creating anything).
 
 Known limit: very wide matrices (MMQ zone tabs, 35 columns) print legibly but small on A4 landscape.
