@@ -85,3 +85,21 @@ export const sessions = sqliteTable("sessions", {
   createdAt: text("created_at").notNull(),
   expiresAt: text("expires_at").notNull(),
 }, (t) => [index("sessions_user").on(t.userId)]);
+
+/**
+ * External / reference material kept as files, not converted into fields:
+ * legal texts, certification-body documents, standards, photos, brochures.
+ * The bytes live on disk under FILES_DIR/<clientId>/<id>; this row is the catalogue.
+ */
+export const referenceFiles = sqliteTable("reference_files", {
+  id: text("id").primaryKey(),
+  clientId: text("client_id").notNull().references(() => clients.id),
+  folderId: text("folder_id").references(() => folders.id),
+  title: text("title").notNull(),
+  originalName: text("original_name").notNull(),
+  mime: text("mime").notNull(),
+  size: integer("size").notNull(),
+  sha256: text("sha256").notNull(),
+  uploadedBy: text("uploaded_by").notNull(),
+  uploadedAt: text("uploaded_at").notNull(),
+}, (t) => [index("reference_files_client").on(t.clientId)]);

@@ -1,0 +1,355 @@
+{
+  "code": "ID-QSE-016",
+  "title": "Registre des déchets dangereux & non dangereux",
+  "version": "00",
+  "documentDate": "24/04/2025",
+  "folder": "Processus QSE",
+  "definition": {
+    "schemaVersion": 1,
+    "kind": "register",
+    "languages": [
+      "fr"
+    ],
+    "page": {
+      "orientation": "landscape",
+      "dir": "ltr"
+    },
+    "cartouche": {
+      "title": "REGISTRE DES DECHETS"
+    },
+    "notes": [
+      "Source MTS-167 (modèle). Les lignes d'exemple du modèle sont reprises et restent modifiables ; les cellules fusionnées verticalement sont recopiées sur chaque ligne.",
+      "Le titre du fichier mentionne « + AES » mais le classeur n'a que deux onglets (Non Dangereux, Dangereux)."
+    ],
+    "tabs": [
+      {
+        "id": "non_dangereux",
+        "name": "Non Dangereux",
+        "orientation": "landscape",
+        "blocks": [
+          {
+            "id": "maj_non_dangereux",
+            "kind": "fields",
+            "columns": 2,
+            "fields": [
+              {
+                "key": "dateMaj",
+                "label": "Date mise à jour",
+                "type": "flexDate"
+              }
+            ]
+          },
+          {
+            "id": "registre_non_dangereux",
+            "kind": "table",
+            "headerGroups": [
+              {
+                "label": "",
+                "span": 3
+              },
+              {
+                "label": "Collecte en interne",
+                "span": 3
+              },
+              {
+                "label": "Stockage",
+                "span": 3
+              },
+              {
+                "label": "Elimination",
+                "span": 3
+              }
+            ],
+            "columns": [
+              {
+                "key": "type",
+                "label": "Type de déchet",
+                "type": "longtext"
+              },
+              {
+                "key": "exemple",
+                "label": "Exemple",
+                "type": "longtext"
+              },
+              {
+                "key": "source",
+                "label": "Source",
+                "type": "longtext"
+              },
+              {
+                "key": "collecteMethode",
+                "label": "Méthode",
+                "type": "longtext"
+              },
+              {
+                "key": "collecteResponsable",
+                "label": "Responsable",
+                "type": "longtext"
+              },
+              {
+                "key": "collecteFrequence",
+                "label": "Fréquence",
+                "type": "longtext"
+              },
+              {
+                "key": "stockageMethode",
+                "label": "Méthode",
+                "type": "longtext"
+              },
+              {
+                "key": "stockageResponsable",
+                "label": "Responsable",
+                "type": "longtext"
+              },
+              {
+                "key": "stockageFrequence",
+                "label": "Fréquence",
+                "type": "longtext"
+              },
+              {
+                "key": "eliminationMethode",
+                "label": "Méthode",
+                "type": "longtext"
+              },
+              {
+                "key": "eliminationResponsable",
+                "label": "Responsable",
+                "type": "longtext"
+              },
+              {
+                "key": "eliminationFrequence",
+                "label": "Fréquence",
+                "type": "longtext"
+              }
+            ],
+            "initialRows": 0,
+            "templateRows": [
+              {
+                "type": "Déchets papier & bureautique",
+                "exemple": "Papier, dossiers, cartons, enveloppes",
+                "source": "Administration / Bureau",
+                "collecteMethode": "Poubelle administratif",
+                "collecteResponsable": "Equipe administratif",
+                "collecteFrequence": "Journalier",
+                "stockageMethode": "Pas de stockage",
+                "eliminationMethode": "Municipalité",
+                "eliminationResponsable": "Municipalité",
+                "eliminationFrequence": "Journalier"
+              },
+              {
+                "type": "Déchets plastiques",
+                "exemple": "Gobelets, emballages, bouteilles",
+                "source": "Administration / Bureau",
+                "collecteMethode": "Poubelle administratif",
+                "collecteResponsable": "Equipe administratif",
+                "collecteFrequence": "Journalier",
+                "stockageMethode": "Pas de stockage",
+                "eliminationMethode": "Municipalité",
+                "eliminationResponsable": "Municipalité",
+                "eliminationFrequence": "Journalier"
+              },
+              {
+                "type": "Déchets informatiques",
+                "exemple": "Claviers, souris, câbles réseau, petits équipements IT",
+                "source": "Administration / Bureau",
+                "collecteMethode": "Carton",
+                "collecteResponsable": "Equipe administratif",
+                "collecteFrequence": "En cas de défaut",
+                "stockageMethode": "Carton administration",
+                "stockageResponsable": "Equipe administratif",
+                "stockageFrequence": "Atteinte stock max",
+                "eliminationMethode": "Vente en fournisseur",
+                "eliminationResponsable": "Vente en fournisseur",
+                "eliminationFrequence": "Atteinte stock max"
+              },
+              {
+                "type": "Déchets électriques",
+                "exemple": "Câbles coupés, connecteurs MC4, gaines",
+                "source": "Chantier PV"
+              },
+              {
+                "type": "Déchets électriques",
+                "exemple": "Onduleurs HS, micro-onduleurs défectueux",
+                "source": "Chantier PV"
+              },
+              {
+                "type": "Déchets métalliques",
+                "exemple": "Structures aluminium, visserie, rails coupés",
+                "source": "Chantier PV"
+              },
+              {
+                "type": "Déchets plastiques",
+                "exemple": "Emballages panneaux, films plastiques",
+                "source": "Chantier PV"
+              },
+              {
+                "type": "Déchets cartons",
+                "exemple": "Emballages panneaux & onduleurs",
+                "source": "Chantier PV"
+              },
+              {
+                "type": "Gravats / matériaux",
+                "exemple": "Débris de perçage, béton, supports cassés",
+                "source": "Chantier PV"
+              },
+              {
+                "type": "Déchets d’emballage",
+                "exemple": "Cartons, plastiques, palettes",
+                "source": "Magasin / Stock"
+              },
+              {
+                "type": "Déchets électroniques",
+                "exemple": "Panneaux PV cassés, onduleurs HS",
+                "source": "Magasin / Stock"
+              },
+              {
+                "type": "Déchets métalliques",
+                "exemple": "Supports rails abîmés",
+                "source": "Magasin / Stock"
+              },
+              {
+                "type": "Déchets plastiques",
+                "exemple": "Gaines, connecteurs cassés",
+                "source": "Magasin / Stock"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dangereux",
+        "name": "Dangereux",
+        "orientation": "landscape",
+        "blocks": [
+          {
+            "id": "maj_dangereux",
+            "kind": "fields",
+            "columns": 2,
+            "fields": [
+              {
+                "key": "dateMaj",
+                "label": "Date mise à jour",
+                "type": "flexDate"
+              }
+            ]
+          },
+          {
+            "id": "registre_dangereux",
+            "kind": "table",
+            "headerGroups": [
+              {
+                "label": "",
+                "span": 3
+              },
+              {
+                "label": "Collecte en interne",
+                "span": 3
+              },
+              {
+                "label": "Stockage",
+                "span": 3
+              },
+              {
+                "label": "Elimination",
+                "span": 3
+              }
+            ],
+            "columns": [
+              {
+                "key": "type",
+                "label": "Type de déchet",
+                "type": "longtext"
+              },
+              {
+                "key": "exemple",
+                "label": "Exemple",
+                "type": "longtext"
+              },
+              {
+                "key": "source",
+                "label": "Source",
+                "type": "longtext"
+              },
+              {
+                "key": "collecteMethode",
+                "label": "Méthode",
+                "type": "longtext"
+              },
+              {
+                "key": "collecteResponsable",
+                "label": "Responsable",
+                "type": "longtext"
+              },
+              {
+                "key": "collecteFrequence",
+                "label": "Fréquence",
+                "type": "longtext"
+              },
+              {
+                "key": "stockageMethode",
+                "label": "Méthode",
+                "type": "longtext"
+              },
+              {
+                "key": "stockageResponsable",
+                "label": "Responsable",
+                "type": "longtext"
+              },
+              {
+                "key": "stockageFrequence",
+                "label": "Fréquence",
+                "type": "longtext"
+              },
+              {
+                "key": "eliminationMethode",
+                "label": "Méthode",
+                "type": "longtext"
+              },
+              {
+                "key": "eliminationResponsable",
+                "label": "Responsable",
+                "type": "longtext"
+              },
+              {
+                "key": "eliminationFrequence",
+                "label": "Fréquence",
+                "type": "longtext"
+              }
+            ],
+            "initialRows": 0,
+            "templateRows": [
+              {
+                "type": "Déchets dangereux",
+                "exemple": "Cartouches d’encre, toners",
+                "source": "Administration / Bureau",
+                "collecteMethode": "Ramassage",
+                "collecteResponsable": "Equipe administratif",
+                "collecteFrequence": "Suite au vidage",
+                "stockageMethode": "Dans un bac",
+                "stockageResponsable": "Equipe administratif",
+                "stockageFrequence": "Suite au vidage",
+                "eliminationMethode": "Retour au fournisseur",
+                "eliminationResponsable": "Equipe administratif",
+                "eliminationFrequence": "Lors des nouveaux achats"
+              },
+              {
+                "type": "Déchets dangereux",
+                "exemple": "Huiles, solvants, batteries usagées",
+                "source": "Chantier  PV",
+                "collecteMethode": "Ramassage",
+                "collecteResponsable": "Equipe technique",
+                "collecteFrequence": "suite à l'usage",
+                "stockageMethode": "Dans une zone dépôt",
+                "stockageResponsable": "Equipe technique",
+                "stockageFrequence": "suite à l'usage",
+                "eliminationMethode": "Prestataire ( En cours de recherche)",
+                "eliminationResponsable": "Equipe technique",
+                "eliminationFrequence": "Selon convention prestataire"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

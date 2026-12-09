@@ -4,6 +4,8 @@ import { listFolders, searchLibrary } from "@/db/repo";
 import { requireClient } from "@/lib/session";
 import { UserMenu } from "@/components/UserMenu";
 import { newDocumentAction } from "@/app/actions";
+import { ALLOWED_EXTENSIONS, listReferenceFiles } from "@/db/files";
+import { searchKey } from "@/core/instance";
 
 export const dynamic = "force-dynamic";
 
@@ -11,9 +13,9 @@ const KIND_LABEL: Record<string, string> = {
   form: "Formulaire", register: "Registre", matrix: "Matrice", procedure: "Procédure / processus", planner: "Planning", report: "Rapport",
 };
 
-export default async function Library(props: { params: Promise<{ client: string }>; searchParams: Promise<{ q?: string; folder?: string }> }) {
+export default async function Library(props: { params: Promise<{ client: string }>; searchParams: Promise<{ q?: string; folder?: string; fileError?: string }> }) {
   const { client: slug } = await props.params;
-  const { q = "", folder } = await props.searchParams;
+  const { q = "", folder, fileError } = await props.searchParams;
   const { user, client } = await requireClient(slug);
 
   const folders = listFolders(db(), client.id);
@@ -24,6 +26,11 @@ export default async function Library(props: { params: Promise<{ client: string 
   const entries = searchLibrary(db(), client.id, q).filter((e) => !inFolder || (e.folderId && inFolder.has(e.folderId)));
   const templates = entries.filter((e) => e.kind === "template");
   const documents = entries.filter((e) => e.kind === "document");
+  const fq = searchKey(q.trim());
+  const files = listReferenceFiles(db(), client.id).filter(
+    (f) => (!inFolder || (f.folderId && inFolder.has(f.folderId))) && (!fq || searchKey(`${f.title} ${f.originalName}`).includes(fq)),
+  );
+  const folderName = new Map(folders.map((f) => [f.id, f.name]));
   const href = (f?: string) => `/c/${slug}?${new URLSearchParams({ ...(q ? { q } : {}), ...(f ? { folder: f } : {}) })}`;
 
   const Tree = ({ pid, depth }: { pid: string | null; depth: number }) => (
@@ -56,7 +63,10 @@ export default async function Library(props: { params: Promise<{ client: string 
           <Tree pid={null} depth={0} />
         </aside>
         <div className="content">
-          <h2>Modèles <span className="muted">({templates.length})</span></h2>
+          <h2>
+            Modèles <span className="muted">({templates.length})</span>
+            {user.role === "consultant" && <Link className="btn btn-small h-action" href={`/c/${slug}/t/new`}>Nouveau modèle</Link>}
+          </h2>
           <table className="list">
             <thead><tr><th>Code</th><th>Titre</th><th>Type</th><th>Version</th><th>Date</th><th /></tr></thead>
             <tbody>
@@ -95,8 +105,46 @@ export default async function Library(props: { params: Promise<{ client: string 
               {documents.length === 0 && <tr><td colSpan={5} className="muted">Aucun document.</td></tr>}
             </tbody>
           </table>
+          <h2 id="files">Fichiers de référence <span className="muted">({files.length})</span></h2>
+          {fileError && <p className="error" role="alert">{fileError}</p>}
+          <table className="list">
+            <thead><tr><th>Titre</th><th>Fichier</th><th>Dossier</th><th>Taille</th><th>Ajouté</th><th /></tr></thead>
+            <tbody>
+              {files.map((f) => (
+                <tr key={f.id}>
+                  <td><a href={`/files/${f.id}`} target="_blank" rel="noopener">{f.title}</a></td>
+                  <td className="muted">{f.originalName}</td>
+                  <td className="muted">{f.folderId ? folderName.get(f.folderId) : ""}</td>
+                  <td>{formatSize(f.size)}</td>
+                  <td className="muted">{f.uploadedAt.slice(0, 10).split("-").reverse().join("/")} · {f.uploadedBy}</td>
+                  <td className="file-actions">
+                    <a className="btn btn-small" href={`/files/${f.id}?download=1`}>Télécharger</a>
+                    {user.role === "consultant" && (
+                      <form method="post" action={`/api/files/${f.id}/delete`}>
+                        <button className="btn btn-small btn-danger" aria-label={`Supprimer ${f.title}`}>Supprimer</button>
+                      </form>
+                    )}
+                  </td>
+                </tr>
+              ))}
+              {files.length === 0 && <tr><td colSpan={6} className="muted">Aucun fichier.</td></tr>}
+            </tbody>
+          </table>
+          <form className="upload" method="post" action={`/api/clients/${slug}/files`} encType="multipart/form-data">
+            {folder && <input type="hidden" name="folderId" value={folder} />}
+            <input type="file" name="file" required accept={ALLOWED_EXTENSIONS.map((e) => `.${e}`).join(",")} aria-label="Fichier" />
+            <input className="input" name="title" placeholder="Titre (facultatif)" aria-label="Titre du fichier" />
+            <button className="btn btn-small">Ajouter un fichier{folder ? ` dans ${folderName.get(folder) ?? "ce dossier"}` : ""}</button>
+            <span className="muted">PDF, images, Word, Excel… 25 Mo max.</span>
+          </form>
         </div>
       </div>
     </main>
   );
+}
+
+function formatSize(n: number) {
+  if (n < 1024) return `${n} o`;
+  if (n < 1024 * 1024) return `${Math.round(n / 1024)} Ko`;
+  return `${(n / 1024 / 1024).toFixed(1).replace(".", ",")} Mo`;
 }

@@ -1,0 +1,100 @@
+{
+  "code": "ID-MRH-008",
+  "title": "Liste de présence en formation",
+  "version": "00",
+  "documentDate": "07/04/2025",
+  "folder": "Processus MRH",
+  "definition": {
+    "schemaVersion": 1,
+    "kind": "form",
+    "languages": [
+      "fr"
+    ],
+    "page": {
+      "orientation": "portrait",
+      "dir": "ltr"
+    },
+    "cartouche": {
+      "title": "LISTE DE PRÉSENCE EN FORMATION"
+    },
+    "notes": [
+      "Source MTS-125 (modèle vierge .doc). 12 lignes comme la feuille papier ; on peut en ajouter.",
+      "Version non indiquée dans l'en-tête de la source : 00 par défaut."
+    ],
+    "tabs": [
+      {
+        "id": "liste",
+        "name": "Liste",
+        "blocks": [
+          {
+            "id": "session",
+            "kind": "fields",
+            "columns": 2,
+            "fields": [
+              {
+                "key": "date",
+                "label": "Date",
+                "type": "date"
+              },
+              {
+                "key": "objet",
+                "label": "Objet",
+                "type": "text"
+              },
+              {
+                "key": "lieu",
+                "label": "Lieu",
+                "type": "text"
+              },
+              {
+                "key": "formateur",
+                "label": "Formateur",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "id": "presents",
+            "kind": "table",
+            "title": "Étaient présents :",
+            "initialRows": 12,
+            "columns": [
+              {
+                "key": "nomPrenom",
+                "label": "Nom et Prénom",
+                "type": "text"
+              },
+              {
+                "key": "fonction",
+                "label": "Fonction",
+                "type": "text"
+              },
+              {
+                "key": "signature",
+                "label": "Signature",
+                "type": "signature"
+              }
+            ]
+          },
+          {
+            "id": "visas",
+            "kind": "fields",
+            "columns": 2,
+            "fields": [
+              {
+                "key": "visaFormateur",
+                "label": "VISA Formateur",
+                "type": "signature"
+              },
+              {
+                "key": "visaRmrh",
+                "label": "VISA Responsable Management des Ressources",
+                "type": "signature"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

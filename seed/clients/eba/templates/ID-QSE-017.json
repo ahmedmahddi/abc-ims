@@ -1,0 +1,226 @@
+{
+  "code": "ID-QSE-017",
+  "title": "Registre des déchets dangereux & non dangereux",
+  "version": "00",
+  "documentDate": "21/05/2025",
+  "folder": "Processus QSE",
+  "definition": {
+    "schemaVersion": 1,
+    "kind": "register",
+    "languages": [
+      "fr"
+    ],
+    "page": {
+      "orientation": "landscape",
+      "dir": "ltr"
+    },
+    "cartouche": {
+      "title": "REGISTRE DES DECHETS"
+    },
+    "notes": [
+      "Mise en page reprise de EBA-190 (registre rempli, dossier « A revoir ») : le modèle vierge EBA-312 est illisible.",
+      "Sans colonne « Exemple », contrairement à la copie MTS. Les lignes remplies ne sont pas reprises (elles contiennent un nom de personne) : à saisir dans un document.",
+      "Ce registre répond à la NC mineure BV sur le tri des déchets."
+    ],
+    "tabs": [
+      {
+        "id": "non_dangereux",
+        "name": "Non Dangereux",
+        "orientation": "landscape",
+        "blocks": [
+          {
+            "id": "maj_non_dangereux",
+            "kind": "fields",
+            "columns": 2,
+            "fields": [
+              {
+                "key": "dateMaj",
+                "label": "Date mise à jour",
+                "type": "flexDate"
+              }
+            ]
+          },
+          {
+            "id": "registre_non_dangereux",
+            "kind": "table",
+            "headerGroups": [
+              {
+                "label": "",
+                "span": 2
+              },
+              {
+                "label": "Collecte en interne",
+                "span": 3
+              },
+              {
+                "label": "Stockage",
+                "span": 3
+              },
+              {
+                "label": "Elimination",
+                "span": 3
+              }
+            ],
+            "columns": [
+              {
+                "key": "type",
+                "label": "Type de déchet",
+                "type": "longtext"
+              },
+              {
+                "key": "source",
+                "label": "Source",
+                "type": "longtext"
+              },
+              {
+                "key": "collecteMethode",
+                "label": "Méthode",
+                "type": "longtext"
+              },
+              {
+                "key": "collecteResponsable",
+                "label": "Responsable",
+                "type": "longtext"
+              },
+              {
+                "key": "collecteFrequence",
+                "label": "Fréquence",
+                "type": "longtext"
+              },
+              {
+                "key": "stockageMethode",
+                "label": "Méthode",
+                "type": "longtext"
+              },
+              {
+                "key": "stockageResponsable",
+                "label": "Responsable",
+                "type": "longtext"
+              },
+              {
+                "key": "stockageFrequence",
+                "label": "Fréquence",
+                "type": "longtext"
+              },
+              {
+                "key": "eliminationMethode",
+                "label": "Méthode",
+                "type": "longtext"
+              },
+              {
+                "key": "eliminationResponsable",
+                "label": "Responsable",
+                "type": "longtext"
+              },
+              {
+                "key": "eliminationFrequence",
+                "label": "Fréquence",
+                "type": "longtext"
+              }
+            ],
+            "initialRows": 5
+          }
+        ]
+      },
+      {
+        "id": "dangereux",
+        "name": "Dangereux",
+        "orientation": "landscape",
+        "blocks": [
+          {
+            "id": "maj_dangereux",
+            "kind": "fields",
+            "columns": 2,
+            "fields": [
+              {
+                "key": "dateMaj",
+                "label": "Date mise à jour",
+                "type": "flexDate"
+              }
+            ]
+          },
+          {
+            "id": "registre_dangereux",
+            "kind": "table",
+            "headerGroups": [
+              {
+                "label": "",
+                "span": 2
+              },
+              {
+                "label": "Collecte en interne",
+                "span": 3
+              },
+              {
+                "label": "Stockage",
+                "span": 3
+              },
+              {
+                "label": "Elimination",
+                "span": 3
+              }
+            ],
+            "columns": [
+              {
+                "key": "type",
+                "label": "Type de déchet",
+                "type": "longtext"
+              },
+              {
+                "key": "source",
+                "label": "Source",
+                "type": "longtext"
+              },
+              {
+                "key": "collecteMethode",
+                "label": "Méthode",
+                "type": "longtext"
+              },
+              {
+                "key": "collecteResponsable",
+                "label": "Responsable",
+                "type": "longtext"
+              },
+              {
+                "key": "collecteFrequence",
+                "label": "Fréquence",
+                "type": "longtext"
+              },
+              {
+                "key": "stockageMethode",
+                "label": "Méthode",
+                "type": "longtext"
+              },
+              {
+                "key": "stockageResponsable",
+                "label": "Responsable",
+                "type": "longtext"
+              },
+              {
+                "key": "stockageFrequence",
+                "label": "Fréquence",
+                "type": "longtext"
+              },
+              {
+                "key": "eliminationMethode",
+                "label": "Méthode",
+                "type": "longtext"
+              },
+              {
+                "key": "eliminationResponsable",
+                "label": "Responsable",
+                "type": "longtext"
+              },
+              {
+                "key": "eliminationFrequence",
+                "label": "Fréquence",
+                "type": "longtext"
+              }
+            ],
+            "initialRows": 5
+          }
+        ]
+      }
+    ]
+  }
+}

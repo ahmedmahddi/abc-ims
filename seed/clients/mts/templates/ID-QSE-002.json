@@ -1,0 +1,132 @@
+{
+  "code": "ID-QSE-002",
+  "title": "Veille légale, réglementaire et normative",
+  "version": "00",
+  "documentDate": "24/04/2025",
+  "folder": "Processus QSE",
+  "definition": {
+    "schemaVersion": 1,
+    "kind": "register",
+    "languages": [
+      "fr"
+    ],
+    "page": {
+      "orientation": "landscape",
+      "dir": "ltr"
+    },
+    "cartouche": {
+      "title": "REGISTRE DE VEILLE LEGALES, REGLEMENTAIRE ET NORMATIVE"
+    },
+    "notes": [
+      "Source MTS-024 (registre en usage). Colonnes et libellés repris tels quels.",
+      "Le taux de conformité est saisi à la main dans la source (0.94 sous la colonne CONFORMITE). Calcul possible C ÷ (C + NC), non appliqué : à décider.",
+      "MTS-153 (ancien modèle THEME / REFERENCE / RESUME…) n'est pas repris : question ouverte sur la mise en page à garder.",
+      "Version non indiquée dans l'en-tête de la source : 00 par défaut."
+    ],
+    "tabs": [
+      {
+        "id": "textes",
+        "name": "Liste des textes applicables",
+        "blocks": [
+          {
+            "id": "maj",
+            "kind": "fields",
+            "columns": 2,
+            "fields": [
+              {
+                "key": "dateMaj",
+                "label": "Date de mise à jour",
+                "type": "flexDate"
+              }
+            ]
+          },
+          {
+            "id": "textes_applicables",
+            "kind": "table",
+            "initialRows": 5,
+            "columns": [
+              {
+                "key": "systeme",
+                "label": "SYSTEME",
+                "type": "text"
+              },
+              {
+                "key": "domaine",
+                "label": "DOMAINE",
+                "type": "text"
+              },
+              {
+                "key": "type",
+                "label": "TYPE",
+                "type": "text"
+              },
+              {
+                "key": "refType",
+                "label": "REF TYPE",
+                "type": "text"
+              },
+              {
+                "key": "titre",
+                "label": "TITRE",
+                "type": "longtext",
+                "width": "22%"
+              },
+              {
+                "key": "conformite",
+                "label": "CONFORMITE",
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "C",
+                    "label": "C"
+                  },
+                  {
+                    "value": "NC",
+                    "label": "NC"
+                  },
+                  {
+                    "value": "Non applicable",
+                    "label": "Non applicable"
+                  }
+                ]
+              },
+              {
+                "key": "frequence",
+                "label": "Fréquence d'évaluation",
+                "type": "text"
+              },
+              {
+                "key": "risque",
+                "label": "RISQUE",
+                "type": "longtext"
+              },
+              {
+                "key": "planAction",
+                "label": "Plan d'action en cas de NC",
+                "type": "longtext"
+              },
+              {
+                "key": "responsableEcheance",
+                "label": "Responsable et échance",
+                "type": "text"
+              }
+            ]
+          },
+          {
+            "id": "synthese",
+            "kind": "fields",
+            "columns": 2,
+            "fields": [
+              {
+                "key": "taux",
+                "label": "Taux de conformité",
+                "type": "numberOrText",
+                "help": "Saisi comme dans la source (ex. 0,94)."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

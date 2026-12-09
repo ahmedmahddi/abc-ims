@@ -1,0 +1,536 @@
+{
+  "code": "ID-QSE-009",
+  "title": "Rapport accident de travail",
+  "version": "00",
+  "documentDate": "24/04/25",
+  "folder": "Processus QSE",
+  "definition": {
+    "schemaVersion": 1,
+    "kind": "form",
+    "languages": [
+      "fr"
+    ],
+    "page": {
+      "orientation": "portrait",
+      "dir": "ltr"
+    },
+    "cartouche": {
+      "title": "Rapport accident de travail"
+    },
+    "notes": [
+      "Source MTS-160 (modèle vierge). Libellés repris tels quels, fautes comprises.",
+      "La silhouette du corps de la source n'est pas reproduite : les parties du corps listées à côté deviennent une case à cocher multiple.",
+      "Chevauche ID-MRH-018 (fiche accident plus simple) : garder les deux ? question ouverte."
+    ],
+    "tabs": [
+      {
+        "id": "rapport",
+        "name": "Rapport",
+        "blocks": [
+          {
+            "id": "consigne",
+            "kind": "static",
+            "text": "Ce rapport doit remplir immédiatement après l’accident par service HSE",
+            "tone": "note"
+          },
+          {
+            "id": "s_circonstances",
+            "kind": "section",
+            "title": "CIRCONSTANCES DE L’ACCIDENT",
+            "blocks": [
+              {
+                "id": "circonstances",
+                "kind": "fields",
+                "columns": 2,
+                "fields": [
+                  {
+                    "key": "date",
+                    "label": "Date",
+                    "type": "date"
+                  },
+                  {
+                    "key": "heure",
+                    "label": "Heure",
+                    "type": "text"
+                  },
+                  {
+                    "key": "lieu",
+                    "label": "Lieu",
+                    "type": "text"
+                  },
+                  {
+                    "key": "activite",
+                    "label": "Activité au moment de l’accident",
+                    "type": "longtext"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "s_explication",
+            "kind": "section",
+            "title": "Explication détaillées de l’accident",
+            "blocks": [
+              {
+                "id": "explication",
+                "kind": "richtext",
+                "minLines": 5
+              }
+            ]
+          },
+          {
+            "id": "lesions",
+            "kind": "fields",
+            "columns": 1,
+            "fields": [
+              {
+                "key": "siege",
+                "label": "Parties du corps atteintes",
+                "type": "multiChoice",
+                "inline": true,
+                "options": [
+                  {
+                    "value": "p01",
+                    "label": "Tète"
+                  },
+                  {
+                    "value": "p02",
+                    "label": "Œil"
+                  },
+                  {
+                    "value": "p03",
+                    "label": "Nez"
+                  },
+                  {
+                    "value": "p04",
+                    "label": "Bouche"
+                  },
+                  {
+                    "value": "p05",
+                    "label": "Front"
+                  },
+                  {
+                    "value": "p06",
+                    "label": "Oreille"
+                  },
+                  {
+                    "value": "p07",
+                    "label": "Gorge"
+                  },
+                  {
+                    "value": "p08",
+                    "label": "Epaule"
+                  },
+                  {
+                    "value": "p09",
+                    "label": "Poitrine"
+                  },
+                  {
+                    "value": "p10",
+                    "label": "Creux"
+                  },
+                  {
+                    "value": "p11",
+                    "label": "Bras"
+                  },
+                  {
+                    "value": "p12",
+                    "label": "Coude"
+                  },
+                  {
+                    "value": "p13",
+                    "label": "Poignet"
+                  },
+                  {
+                    "value": "p14",
+                    "label": "Pouce"
+                  },
+                  {
+                    "value": "p15",
+                    "label": "Abdomen"
+                  },
+                  {
+                    "value": "p16",
+                    "label": "Estomac"
+                  },
+                  {
+                    "value": "p17",
+                    "label": "Ventre"
+                  },
+                  {
+                    "value": "p18",
+                    "label": "Petit doigt"
+                  },
+                  {
+                    "value": "p19",
+                    "label": "Tibia"
+                  },
+                  {
+                    "value": "p20",
+                    "label": "Jambe"
+                  },
+                  {
+                    "value": "p21",
+                    "label": "Cheville"
+                  },
+                  {
+                    "value": "p22",
+                    "label": "Orteil"
+                  },
+                  {
+                    "value": "p23",
+                    "label": "Ongle"
+                  },
+                  {
+                    "value": "p24",
+                    "label": "Talon"
+                  },
+                  {
+                    "value": "p25",
+                    "label": "Plante"
+                  },
+                  {
+                    "value": "p26",
+                    "label": "Pied"
+                  },
+                  {
+                    "value": "p27",
+                    "label": "Cuisse"
+                  },
+                  {
+                    "value": "p28",
+                    "label": "Genou"
+                  },
+                  {
+                    "value": "p29",
+                    "label": "Mollet"
+                  },
+                  {
+                    "value": "p30",
+                    "label": "Index"
+                  },
+                  {
+                    "value": "p31",
+                    "label": "Majeur"
+                  },
+                  {
+                    "value": "p32",
+                    "label": "Annulaire"
+                  },
+                  {
+                    "value": "p33",
+                    "label": "Nombril"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "s_epi",
+            "kind": "section",
+            "title": "LES EQUIPEMENT DE PROTECTION INDUVIDUELLE",
+            "blocks": [
+              {
+                "id": "epi",
+                "kind": "fields",
+                "columns": 1,
+                "fields": [
+                  {
+                    "key": "portEpi",
+                    "label": "Port des Equipements de Protection Individuelle au moment de l’accident",
+                    "type": "choice",
+                    "inline": true,
+                    "options": [
+                      {
+                        "value": "oui",
+                        "label": "OUI"
+                      },
+                      {
+                        "value": "non",
+                        "label": "NON"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "s_gravite",
+            "kind": "section",
+            "title": "GRAVITE DE L’ACCIDENT",
+            "blocks": [
+              {
+                "id": "gravite",
+                "kind": "fields",
+                "columns": 1,
+                "fields": [
+                  {
+                    "key": "gravite",
+                    "label": "Gravité",
+                    "type": "choice",
+                    "inline": true,
+                    "options": [
+                      {
+                        "value": "g1",
+                        "label": "Dommage matériel uniquement"
+                      },
+                      {
+                        "value": "g2",
+                        "label": "Pas d'arrêt de travail"
+                      },
+                      {
+                        "value": "g3",
+                        "label": "< 3 jours d'arrêt"
+                      },
+                      {
+                        "value": "g4",
+                        "label": "Entre 3 jours - 2 semaines d'arrêt"
+                      },
+                      {
+                        "value": "g5",
+                        "label": "> 2 semaines d'arrêt"
+                      },
+                      {
+                        "value": "g6",
+                        "label": "Mortel"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "s_victime",
+            "kind": "section",
+            "title": "VICTIME",
+            "blocks": [
+              {
+                "id": "victime",
+                "kind": "fields",
+                "columns": 2,
+                "fields": [
+                  {
+                    "key": "nom",
+                    "label": "Nom",
+                    "type": "text"
+                  },
+                  {
+                    "key": "prenom",
+                    "label": "Prénom",
+                    "type": "text"
+                  },
+                  {
+                    "key": "age",
+                    "label": "Age",
+                    "type": "number"
+                  },
+                  {
+                    "key": "sexe",
+                    "label": "Sexe",
+                    "type": "text"
+                  },
+                  {
+                    "key": "service",
+                    "label": "Service",
+                    "type": "text"
+                  },
+                  {
+                    "key": "grade",
+                    "label": "Grade",
+                    "type": "text"
+                  },
+                  {
+                    "key": "fonction",
+                    "label": "Fonction",
+                    "type": "text"
+                  },
+                  {
+                    "key": "typeContrat",
+                    "label": "Type de contrat",
+                    "type": "text"
+                  },
+                  {
+                    "key": "dateEmbauche",
+                    "label": "Date d’embauche",
+                    "type": "flexDate"
+                  },
+                  {
+                    "key": "anciennete",
+                    "label": "Ancienneté",
+                    "type": "text"
+                  }
+                ]
+              },
+              {
+                "id": "evenement",
+                "kind": "fields",
+                "columns": 1,
+                "fields": [
+                  {
+                    "key": "nature",
+                    "label": "Nature de l’évènement",
+                    "type": "choice",
+                    "inline": true,
+                    "options": [
+                      {
+                        "value": "circulation",
+                        "label": "Accident de circulation"
+                      },
+                      {
+                        "value": "lieu_travail",
+                        "label": "Accident survenu sur le lieu de travail"
+                      },
+                      {
+                        "value": "maladie",
+                        "label": "Maladie professionnelle"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "temoins",
+                "kind": "table",
+                "title": "Témoins",
+                "initialRows": 2,
+                "columns": [
+                  {
+                    "key": "nom",
+                    "label": "Nom",
+                    "type": "text"
+                  },
+                  {
+                    "key": "prenom",
+                    "label": "Prénom",
+                    "type": "text"
+                  },
+                  {
+                    "key": "fonction",
+                    "label": "Fonction",
+                    "type": "text"
+                  }
+                ]
+              },
+              {
+                "id": "autres_victimes",
+                "kind": "fields",
+                "columns": 1,
+                "fields": [
+                  {
+                    "key": "autresVictimes",
+                    "label": "L’accident va-t-il fait d’autres victimes",
+                    "type": "choice",
+                    "inline": true,
+                    "options": [
+                      {
+                        "value": "oui",
+                        "label": "Oui"
+                      },
+                      {
+                        "value": "non",
+                        "label": "Non"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "secours",
+                "kind": "fields",
+                "columns": 2,
+                "fields": [
+                  {
+                    "key": "premiersSecours",
+                    "label": "Premiers secours",
+                    "type": "choice",
+                    "inline": true,
+                    "options": [
+                      {
+                        "value": "oui",
+                        "label": "Oui"
+                      },
+                      {
+                        "value": "non",
+                        "label": "Non"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "premiersSecoursPar",
+                    "label": "Premiers secours : oui, par",
+                    "type": "text"
+                  },
+                  {
+                    "key": "evacuation",
+                    "label": "Evacuation",
+                    "type": "choice",
+                    "inline": true,
+                    "options": [
+                      {
+                        "value": "oui",
+                        "label": "Oui"
+                      },
+                      {
+                        "value": "non",
+                        "label": "Non"
+                      }
+                    ]
+                  },
+                  {
+                    "key": "evacuationPar",
+                    "label": "Evacuation : oui, par",
+                    "type": "text"
+                  }
+                ]
+              },
+              {
+                "id": "anomalies",
+                "kind": "richtext",
+                "label": "Les anomales existants",
+                "minLines": 3
+              },
+              {
+                "id": "causes",
+                "kind": "richtext",
+                "label": "L’analyse des causes",
+                "minLines": 3
+              },
+              {
+                "id": "mesures",
+                "kind": "richtext",
+                "label": "Mesures prises immédiatement",
+                "minLines": 3
+              }
+            ]
+          },
+          {
+            "id": "prevention",
+            "kind": "richtext",
+            "label": "Propositions des mesures de prévention à long terme :",
+            "minLines": 4
+          },
+          {
+            "id": "visas",
+            "kind": "fields",
+            "columns": 2,
+            "fields": [
+              {
+                "key": "visaSdp",
+                "label": "Visa responsable SDP",
+                "type": "signature"
+              },
+              {
+                "key": "visaTemoins",
+                "label": "Visa des témoins",
+                "type": "signature"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
